@@ -35,6 +35,13 @@
         page-break-after: always; break-after: page; position: relative; overflow: hidden; box-sizing: border-box;
       }
       .rapor-page:last-child { page-break-after: auto; break-after: auto; }
+      .rekap-print-page {
+        width: 210mm; min-height: 297mm; height: auto; padding: 10mm 14mm; margin: 0 auto;
+        font-size: 9.2pt; color: #000 !important; background: #fff !important;
+        position: relative; overflow: visible !important; box-sizing: border-box;
+      }
+      .rekap-print-page thead { display: table-header-group; }
+      .rekap-print-page tr { page-break-inside: avoid; break-inside: avoid; }
       table.print-table { border-collapse: collapse; width: 100%; }
       table.print-table th, table.print-table td { border: 1px solid #1e293b !important; padding: 3px 6px !important; font-size: 8.8pt !important; }
       @page { size: A4 portrait; margin: 0; }
@@ -226,6 +233,9 @@
         </button>
         <button onclick="switchTab('input')" id="tab-btn-input" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-emerald-900 shadow-sm transition">
           <i class="fa-solid fa-pen-to-square mr-1"></i> Input & Cetak
+        </button>
+        <button onclick="switchTab('rekap')" id="tab-btn-rekap" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-800/80 hover:bg-emerald-700 text-white transition">
+          <i class="fa-solid fa-clipboard-list mr-1"></i> Rekap Progres
         </button>
         <button onclick="switchTab('kepsek')" id="tab-btn-kepsek" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-800/80 hover:bg-emerald-700 text-white transition">
           <i class="fa-solid fa-qrcode mr-1"></i> Pengesahan Kepsek
@@ -484,6 +494,106 @@
       </div>
     </section>
 
+    <!-- TAB BARU: REKAP PROGRES PENILAIAN (GURU AGAMA / KEPSEK / ADMIN) -->
+    <section id="tab-rekap" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-bold uppercase text-emerald-700 tracking-wider">Laporan Progres & Tindak Lanjut Wali Kelas</span>
+            <h2 class="text-xl font-extrabold text-slate-800">Rekap Murid Sudah &amp; Belum Dinilai</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Pantau ketuntasan penilaian, kirim pengingat singkat via WhatsApp ke Wali Kelas, atau cetak rekap ke PDF.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="sendRekapWhatsApp()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-brands fa-whatsapp text-sm"></i> Kirim WA Wali Kelas
+            </button>
+            <button onclick="copyRekapWhatsApp()" id="btn-copy-wa" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-700 hover:bg-slate-800 text-white shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> Salin Teks WA
+            </button>
+            <button onclick="printRekapPDF()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-700 hover:bg-indigo-800 text-white shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-file-pdf"></i> Cetak / Simpan PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Rekap -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Kelas / Rombel</label>
+            <select id="rekap-filter-rombel" onchange="renderRekapProgres()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800"></select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Semester</label>
+            <select id="rekap-filter-semester" onchange="renderRekapProgres()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800">
+              <option value="Ganjil">Semester Ganjil</option>
+              <option value="Genap">Semester Genap</option>
+            </select>
+          </div>
+          <div id="rekap-agama-wrap">
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Agama</label>
+            <select id="rekap-filter-agama" onchange="renderRekapProgres()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800">
+              <option value="ALL">Semua Agama</option>
+              <option value="Islam">Islam</option>
+              <option value="Kristen">Kristen</option>
+              <option value="Katolik">Katolik</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Status Penilaian</label>
+            <select id="rekap-filter-status" onchange="renderRekapProgres()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800">
+              <option value="ALL">Semua Status</option>
+              <option value="BELUM">Belum Dinilai</option>
+              <option value="SUDAH">Sudah Dinilai</option>
+              <option value="BELUM_TTD">Sudah Dinilai (Belum TTD Guru)</option>
+              <option value="SAH">Sah Lengkap (Guru &amp; Kepsek)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4 Kartu Ringkasan -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+            <div class="text-[10px] font-bold uppercase text-slate-500">Total Murid</div>
+            <div id="rekap-stat-total" class="text-2xl font-extrabold text-slate-800 mt-0.5">0</div>
+          </div>
+          <div class="bg-emerald-50 rounded-xl p-3.5 border border-emerald-200">
+            <div class="text-[10px] font-bold uppercase text-emerald-700">Sudah Dinilai</div>
+            <div id="rekap-stat-sudah" class="text-2xl font-extrabold text-emerald-800 mt-0.5">0</div>
+          </div>
+          <div class="bg-rose-50 rounded-xl p-3.5 border border-rose-200">
+            <div class="text-[10px] font-bold uppercase text-rose-700">Belum Dinilai</div>
+            <div id="rekap-stat-belum" class="text-2xl font-extrabold text-rose-700 mt-0.5">0</div>
+          </div>
+          <div class="bg-sky-50 rounded-xl p-3.5 border border-sky-200">
+            <div class="text-[10px] font-bold uppercase text-sky-700">Sah Lengkap (TTD)</div>
+            <div id="rekap-stat-sah" class="text-2xl font-extrabold text-sky-800 mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Cepat Per Kelas -->
+        <div id="rekap-class-summary" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2"></div>
+
+        <!-- Tabel Daftar Murid -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 uppercase">
+                <th class="p-3 border w-10 text-center">No</th>
+                <th class="p-3 border">NIS</th>
+                <th class="p-3 border">Nama Murid</th>
+                <th class="p-3 border text-center">Kelas</th>
+                <th class="p-3 border">Guru Pengampu</th>
+                <th class="p-3 border text-center">Status Nilai</th>
+                <th class="p-3 border text-center">Pengesahan</th>
+                <th class="p-3 border text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="rekap-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 2: PANEL KEPALA SEKOLAH -->
     <section id="tab-kepsek" class="hidden space-y-6">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
@@ -641,7 +751,6 @@ const PAI_CURRICULUM = {
   '12_Genap': { twoPages: false, quran: ["An-Nazi'at","An-Naba'"], ibadah: ["Niat Sholat Gerhana","Niat Sholat Istisqo","Doa Setelah Sholat Duha","Sayyidul Istighfar","Ayat Kursi"] }
 };
 
-// Kurikulum Kristen (Terpisah agar mudah disesuaikan kapan saja)
 const PAKR_BIBLE_READINGS = {
   '10_Ganjil': ["Kejadian 1:26-27", "Yohanes 3:16", "Efesus 4:22-24", "Mazmur 23:1"],
   '10_Genap':  ["Yohanes 14:6", "Mazmur 133:1-2", "Matius 27:45-47", "1 Korintus 15:3-4"],
@@ -653,7 +762,6 @@ const PAKR_BIBLE_READINGS = {
 const PAKR_IBADAH = ["Doa Pembukaan", "Doa Syafaat", "Doa Persembahan", "Doa Penutup"];
 const PAKR_AKHLAK = ["Saling Menolong", "Hidup Rukun di Sekolah", "Menerapkan Sikap Kasih", "Perilaku Sehari-hari"];
 
-// Kurikulum Katolik (Terpisah dari Kristen & PAI agar perubahan mendatang tidak mengganggu yang lain)
 const PAKT_BIBLE_READINGS = {
   '10_Ganjil': ["Kejadian 1:26-27", "Yohanes 3:16", "Efesus 4:22-24", "Mazmur 23:1"],
   '10_Genap':  ["Yohanes 14:6", "Mazmur 133:1-2", "Matius 27:45-47", "1 Korintus 15:3-4"],
@@ -688,6 +796,15 @@ function getGradeFromRombel(rombel) {
   if (r.startsWith('XII-')) return '12';
   if (r.startsWith('XI-')) return '11';
   return '10';
+}
+
+function hasAnyScore(rep) {
+  if (!rep) return false;
+  const q = rep.quran || {};
+  const hasQ = Boolean(q.__bacaan_grade) || Object.keys(q).some(k => !k.startsWith('__') && String(q[k] || '').trim() !== '');
+  const hasI = Object.values(rep.ibadah || {}).some(v => String(v || '').trim() !== '');
+  const hasA = Object.values(rep.akhlak || {}).some(v => String(v || '').trim() !== '');
+  return hasQ || hasI || hasA;
 }
 
 function getCurriculumFor(agama, rombel, sem) {
@@ -934,7 +1051,6 @@ function renderBintangList() {
   }).join('');
 }
 
-// CEK MANDIRI ORANG TUA VIA NIS (TAMPIL SAJA, TANPA CETAK)
 async function handleRaporCheck(e) {
   e.preventDefault();
   const nis = document.getElementById('pub-nis-input').value.trim();
@@ -1100,7 +1216,9 @@ async function syncFromGoogleSheet(showAlert = false) {
         renderWaliKelasDashboard();
       } else {
         populateRombelDropdown(true);
+        populateRekapFilters();
         onRombelChange();
+        renderRekapProgres();
         if (role === 'KEPSEK' || role === 'ADMIN') renderKepsekDashboard();
       }
       if (badge) badge.innerHTML = `<i class="fa-solid fa-cloud-check mr-1"></i>Tersinkron (${studentsDB.length} murid)`;
@@ -1166,6 +1284,7 @@ function initWorkspaceForUser() {
 
   document.getElementById('tab-btn-walikelas').classList.toggle('hidden', !isWali);
   document.getElementById('tab-btn-input').classList.toggle('hidden', isWali);
+  document.getElementById('tab-btn-rekap').classList.toggle('hidden', isWali);
   document.getElementById('tab-btn-kepsek').classList.toggle('hidden', isWali || isGuruMapel);
   document.getElementById('tab-btn-admin').classList.toggle('hidden', role !== 'ADMIN');
   document.getElementById('btn-sign-kepsek-inline').classList.toggle('hidden', isWali || isGuruMapel);
@@ -1179,6 +1298,7 @@ function initWorkspaceForUser() {
     renderWaliKelasDashboard();
   } else {
     populateRombelDropdown(true);
+    populateRekapFilters();
     document.getElementById('kepsek-filter-rombel').innerHTML = '<option value="ALL">Semua Kelas</option>' + ALL_ROMBELS.map(r => `<option value="${r}">Kelas ${r}</option>`).join('');
     if (role === 'KEPSEK') switchTab('kepsek');
     else switchTab('input');
@@ -1189,7 +1309,7 @@ function initWorkspaceForUser() {
 }
 
 function switchTab(tab) {
-  ['walikelas', 'input', 'kepsek', 'admin'].forEach(t => {
+  ['walikelas', 'input', 'rekap', 'kepsek', 'admin'].forEach(t => {
     document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
     const btn = document.getElementById(`tab-btn-${t}`);
     if (!btn.classList.contains('hidden')) {
@@ -1198,8 +1318,325 @@ function switchTab(tab) {
         : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-800/80 hover:bg-emerald-700 text-white transition';
     }
   });
+  if (tab === 'rekap') renderRekapProgres();
   if (tab === 'kepsek') renderKepsekDashboard();
   if (tab === 'walikelas') renderWaliKelasDashboard();
+}
+
+// ==================== TAB REKAP PROGRES + WA + PDF ====================
+function populateRekapFilters() {
+  if (!currentUser) return;
+  const role = String(currentUser.role || '').toUpperCase().replace(/\s+/g, '_');
+  const isGuruMapel = ['GURU_PAI', 'GURU_PAKR', 'GURU_PAKT'].includes(role);
+  const allowedRombels = currentUser.classes === 'ALL' ? ALL_ROMBELS : (currentUser.classes || []);
+  const rombelSel = document.getElementById('rekap-filter-rombel');
+  const prevRombel = rombelSel.value || 'ALL';
+
+  const optAllLabel = isGuruMapel ? 'Semua Kelas Ampuan' : 'Semua Kelas (X–XII)';
+  rombelSel.innerHTML = `<option value="ALL">${optAllLabel}</option>` + allowedRombels.map(r => `<option value="${r}">Kelas ${r}</option>`).join('');
+  if (prevRombel === 'ALL' || allowedRombels.includes(prevRombel)) rombelSel.value = prevRombel;
+
+  document.getElementById('rekap-agama-wrap').classList.toggle('hidden', isGuruMapel);
+  if (isGuruMapel) document.getElementById('rekap-filter-agama').value = 'ALL';
+
+  document.getElementById('rekap-filter-semester').value = document.getElementById('select-semester').value || 'Ganjil';
+}
+
+function getRekapScopedData() {
+  if (!currentUser) return { baseList: [], filteredList: [], rombel: 'ALL', sem: 'Ganjil', agama: 'ALL', status: 'ALL' };
+  const role = String(currentUser.role || '').toUpperCase().replace(/\s+/g, '_');
+  const allowedRombels = currentUser.classes === 'ALL' ? ALL_ROMBELS : (currentUser.classes || []);
+  const rombel = document.getElementById('rekap-filter-rombel').value || 'ALL';
+  const sem = document.getElementById('rekap-filter-semester').value || 'Ganjil';
+  const agamaFilter = document.getElementById('rekap-filter-agama').value || 'ALL';
+  const statusFilter = document.getElementById('rekap-filter-status').value || 'ALL';
+
+  // 1. Batasi sesuai role & agama
+  let baseList = studentsDB.filter(s => {
+    const r = String(s.rombel || '').toUpperCase();
+    if (!allowedRombels.includes(r)) return false;
+    const rel = normalizeReligion(s.agama);
+    if (role === 'GURU_PAI' && rel !== 'Islam') return false;
+    if (role === 'GURU_PAKR' && rel !== 'Kristen') return false;
+    if (role === 'GURU_PAKT' && rel !== 'Katolik') return false;
+    if (agamaFilter !== 'ALL' && rel !== agamaFilter) return false;
+    return true;
+  });
+
+  // 2. Filter kelas untuk tampilan utama
+  const classScoped = rombel === 'ALL' ? baseList : baseList.filter(s => String(s.rombel).toUpperCase() === rombel.toUpperCase());
+
+  // 3. Petakan status tiap murid
+  const enriched = classScoped.map(s => {
+    const rep = reportsDB[`${s.nis}_${s.rombel}_${sem}`];
+    const assessed = hasAnyScore(rep);
+    const approvedGuru = Boolean(rep && rep.approvedGuru);
+    const approvedKepsek = Boolean(rep && rep.approvedKepsek);
+    const fullApproved = approvedGuru && approvedKepsek;
+    const teacher = getTeacherForStudent(s, s.rombel);
+    return { ...s, agamaNorm: normalizeReligion(s.agama), assessed, approvedGuru, approvedKepsek, fullApproved, teacher };
+  }).sort((a, b) => ALL_ROMBELS.indexOf(a.rombel) - ALL_ROMBELS.indexOf(b.rombel) || a.name.localeCompare(b.name));
+
+  // 4. Filter status
+  const filteredList = enriched.filter(item => {
+    if (statusFilter === 'BELUM') return !item.assessed;
+    if (statusFilter === 'SUDAH') return item.assessed;
+    if (statusFilter === 'BELUM_TTD') return item.assessed && !item.approvedGuru;
+    if (statusFilter === 'SAH') return item.fullApproved;
+    return true;
+  });
+
+  return { baseList, enriched, filteredList, rombel, sem, agamaFilter, statusFilter };
+}
+
+function renderRekapProgres() {
+  const { baseList, enriched, filteredList, rombel, sem } = getRekapScopedData();
+
+  const total = enriched.length;
+  const sudah = enriched.filter(x => x.assessed).length;
+  const belum = total - sudah;
+  const sah = enriched.filter(x => x.fullApproved).length;
+  const pctSudah = total > 0 ? Math.round((sudah / total) * 100) : 0;
+
+  document.getElementById('rekap-stat-total').textContent = total;
+  document.getElementById('rekap-stat-sudah').innerHTML = `${sudah} <span class="text-xs font-bold text-emerald-600">(${pctSudah}%)</span>`;
+  document.getElementById('rekap-stat-belum').textContent = belum;
+  document.getElementById('rekap-stat-sah').textContent = sah;
+
+  // Ringkasan cepat per kelas (berdasarkan baseList agar selalu bisa klik pindah kelas)
+  const classSummaryBox = document.getElementById('rekap-class-summary');
+  const rombelMap = {};
+  baseList.forEach(s => {
+    const r = s.rombel;
+    if (!rombelMap[r]) rombelMap[r] = { total: 0, sudah: 0 };
+    rombelMap[r].total++;
+    if (hasAnyScore(reportsDB[`${s.nis}_${r}_${sem}`])) rombelMap[r].sudah++;
+  });
+  const rombelKeys = Object.keys(rombelMap).sort((a, b) => ALL_ROMBELS.indexOf(a) - ALL_ROMBELS.indexOf(b));
+  classSummaryBox.innerHTML = rombelKeys.map(r => {
+    const st = rombelMap[r];
+    const rem = st.total - st.sudah;
+    const isActive = rombel === r;
+    const badgeCls = rem === 0 ? 'text-emerald-700' : 'text-rose-600';
+    return `
+      <button type="button" onclick="selectRekapRombel('${r}')" class="p-2.5 rounded-xl border text-left transition ${isActive ? 'bg-emerald-900 text-white border-emerald-900 shadow-sm' : 'bg-white hover:bg-slate-50 border-slate-200'}">
+        <div class="flex items-center justify-between text-xs font-extrabold">
+          <span>${r}</span>
+          <span class="${isActive ? 'text-amber-300' : badgeCls}">${st.sudah}/${st.total}</span>
+        </div>
+        <div class="text-[10px] mt-0.5 ${isActive ? 'text-emerald-200' : 'text-slate-500'}">${rem === 0 ? '✓ Selesai' : `${rem} belum dinilai`}</div>
+      </button>`;
+  }).join('');
+
+  // Render tabel
+  const tbody = document.getElementById('rekap-table-body');
+  if (filteredList.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" class="p-8 text-center text-slate-400">Tidak ada data murid untuk filter yang dipilih.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filteredList.map((item, idx) => `
+    <tr class="border-b hover:bg-slate-50">
+      <td class="p-2.5 border text-center">${idx + 1}</td>
+      <td class="p-2.5 border font-mono">${item.nis}</td>
+      <td class="p-2.5 border font-bold text-slate-800">${item.name}${getReligionBadgeHtml(item.agamaNorm)}</td>
+      <td class="p-2.5 border text-center font-bold">${item.rombel}</td>
+      <td class="p-2.5 border">${item.teacher.name}</td>
+      <td class="p-2.5 border text-center">
+        ${item.assessed
+          ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">✓ Sudah Dinilai</span>'
+          : '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold text-[10px]">✕ Belum Dinilai</span>'}
+      </td>
+      <td class="p-2.5 border text-center text-[10px]">
+        ${item.fullApproved
+          ? '<span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-bold">Sah Lengkap</span>'
+          : (item.approvedGuru ? '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">TTD Guru</span>' : '<span class="text-slate-400">Belum TTD</span>')}
+      </td>
+      <td class="p-2.5 border text-center">
+        <button onclick="jumpToStudentAssessment('${item.nis}','${item.rombel}','${sem}')" class="px-2.5 py-1 rounded-lg ${item.assessed ? 'bg-slate-700 hover:bg-slate-800' : 'bg-emerald-700 hover:bg-emerald-800'} text-white font-bold text-[11px] transition">
+          <i class="fa-solid fa-pen-to-square mr-1"></i>${item.assessed ? 'Edit' : 'Nilai'}
+        </button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function selectRekapRombel(r) {
+  const sel = document.getElementById('rekap-filter-rombel');
+  sel.value = (sel.value === r) ? 'ALL' : r;
+  renderRekapProgres();
+}
+
+function jumpToStudentAssessment(nis, rombel, sem) {
+  switchTab('input');
+  document.getElementById('select-rombel').value = rombel;
+  document.getElementById('select-semester').value = sem;
+  onRombelChange();
+  document.getElementById('select-student').value = nis;
+  onStudentChange();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function buildRekapWhatsAppText() {
+  const { enriched, rombel, sem } = getRekapScopedData();
+  const schoolName = document.getElementById('cfg-school-name').value || 'SMA NEGERI 1 YOSOWILANGUN';
+  const tahunAjaran = document.getElementById('cfg-tahun-ajaran').value || '';
+  const total = enriched.length;
+  const sudah = enriched.filter(x => x.assessed).length;
+  const belumList = enriched.filter(x => !x.assessed);
+
+  const role = currentUser ? String(currentUser.role || '').toUpperCase().replace(/\s+/g, '_') : '';
+  const mapelInfo = role === 'GURU_PAKR' ? 'Pendidikan Agama Kristen' : (role === 'GURU_PAKT' ? 'Pendidikan Agama Katolik' : 'Keagamaan');
+  const sapaan = role === 'GURU_PAI' ? "Assalamu'alaikum Wr. Wb." : "Salam sejahtera,";
+  const targetKelas = rombel === 'ALL' ? 'Wali Kelas' : `Wali Kelas ${rombel}`;
+
+  const lines = [
+    `${sapaan}`,
+    `Yth. Bapak/Ibu *${targetKelas}* ${schoolName},`,
+    ``,
+    `Berikut kami sampaikan *Rekap Progres Penilaian E-Rapor ${mapelInfo}* (Semester ${sem} TA ${tahunAjaran}):`,
+    `• Total Murid : *${total}*`,
+    `• Sudah Dinilai : *${sudah}*`,
+    `• Belum Dinilai : *${belumList.length}*`
+  ];
+
+  if (belumList.length === 0) {
+    lines.push(``, `Alhamdulillah / Puji Tuhan, seluruh murid pada kelas tersebut telah selesai dinilai. Terima kasih atas kerja samanya.`);
+  } else {
+    lines.push(``, `*Daftar Murid yang Belum Dinilai:*`);
+    if (rombel === 'ALL') {
+      const grouped = {};
+      belumList.forEach(s => {
+        if (!grouped[s.rombel]) grouped[s.rombel] = [];
+        grouped[s.rombel].push(s);
+      });
+      Object.keys(grouped).sort((a, b) => ALL_ROMBELS.indexOf(a) - ALL_ROMBELS.indexOf(b)).forEach(r => {
+        lines.push(`\n*Kelas ${r} (${grouped[r].length} murid):*`);
+        grouped[r].forEach((s, i) => {
+          const agTag = s.agamaNorm !== 'Islam' ? ` [${s.agamaNorm}]` : '';
+          lines.push(`${i + 1}. ${s.name} (NIS: ${s.nis})${agTag}`);
+        });
+      });
+    } else {
+      belumList.forEach((s, i) => {
+        const agTag = s.agamaNorm !== 'Islam' ? ` [${s.agamaNorm}]` : '';
+        lines.push(`${i + 1}. ${s.name} (NIS: ${s.nis})${agTag}`);
+      });
+    }
+    lines.push(
+      ``,
+      `Mohon bantuan Bapak/Ibu Wali Kelas untuk mengingatkan murid tersebut agar segera menuntaskan setoran/penilaian kepada Guru Pengampu.`,
+      ``,
+      `Terima kasih.`,
+      `_${currentUser ? currentUser.name : 'Guru Pengampu'}_`
+    );
+  }
+  return lines.join('\n');
+}
+
+function sendRekapWhatsApp() {
+  const { enriched } = getRekapScopedData();
+  if (enriched.length === 0) return alert('Belum ada data murid pada filter saat ini.');
+  const text = buildRekapWhatsAppText();
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+}
+
+async function copyRekapWhatsApp() {
+  const { enriched } = getRekapScopedData();
+  if (enriched.length === 0) return alert('Belum ada data murid pada filter saat ini.');
+  const text = buildRekapWhatsAppText();
+  const btn = document.getElementById('btn-copy-wa');
+  try {
+    await navigator.clipboard.writeText(text);
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="fa-solid fa-check"></i> Tersalin!';
+    setTimeout(() => { btn.innerHTML = orig; }, 1800);
+  } catch (e) {
+    prompt('Salin teks laporan WhatsApp berikut:', text);
+  }
+}
+
+function printRekapPDF() {
+  const { enriched, filteredList, rombel, sem, statusFilter } = getRekapScopedData();
+  if (filteredList.length === 0) return alert('Tidak ada data untuk dicetak pada filter saat ini.');
+
+  const schoolName = document.getElementById('cfg-school-name').value || 'SMA NEGERI 1 YOSOWILANGUN';
+  const tahunAjaran = document.getElementById('cfg-tahun-ajaran').value || '';
+  const tanggalRapor = document.getElementById('cfg-tanggal-rapor').value || '';
+
+  const total = enriched.length;
+  const sudah = enriched.filter(x => x.assessed).length;
+  const belum = total - sudah;
+  const sah = enriched.filter(x => x.fullApproved).length;
+
+  const statusLabelMap = {
+    'ALL': 'Semua Murid',
+    'BELUM': 'Khusus Murid Belum Dinilai',
+    'SUDAH': 'Khusus Murid Sudah Dinilai',
+    'BELUM_TTD': 'Sudah Dinilai (Belum TTD Guru)',
+    'SAH': 'Sah Lengkap (Guru & Kepsek)'
+  };
+
+  const rowsHtml = filteredList.map((item, idx) => `
+    <tr>
+      <td class="text-center">${idx + 1}</td>
+      <td class="text-center">${item.nis}</td>
+      <td class="font-semibold">${item.name}${item.agamaNorm !== 'Islam' ? ` (${item.agamaNorm})` : ''}</td>
+      <td class="text-center">${item.rombel}</td>
+      <td>${item.teacher.name}</td>
+      <td class="text-center font-bold">${item.assessed ? 'Sudah Dinilai' : 'BELUM DINILAI'}</td>
+      <td class="text-center">${item.fullApproved ? 'Sah Lengkap' : (item.approvedGuru ? 'TTD Guru' : 'Belum TTD')}</td>
+    </tr>`).join('');
+
+  const html = `
+    <div class="rekap-print-page">
+      <div class="mb-1.5">
+        <img src="kop.png" alt="Kop Sekolah" class="w-full h-auto max-h-[110px] object-contain mx-auto" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <div style="display:none;" class="text-center py-2"><div class="text-base font-extrabold uppercase">${schoolName}</div><div class="text-[8.5pt]">Jl. Raya Kebonsari 02 Yosowilangun - Lumajang - Jawa Timur 67382</div></div>
+      </div>
+      <div class="border-b-2 border-slate-900 mb-2.5"></div>
+      <div class="text-center text-xs font-extrabold uppercase tracking-wider">REKAPITULASI PROGRES PENILAIAN E-RAPOR KEAGAMAAN</div>
+      <div class="text-center text-[9pt] font-semibold text-slate-700 mb-3">${statusLabelMap[statusFilter] || 'Semua Murid'}</div>
+
+      <div class="grid grid-cols-2 gap-2 text-xs mb-3">
+        <div>
+          <div><span class="inline-block w-28 font-semibold">Kelas / Rombel</span>: <strong>${rombel === 'ALL' ? 'Semua Kelas Ampuan' : 'Kelas ' + rombel}</strong></div>
+          <div><span class="inline-block w-28 font-semibold">Semester / TA</span>: ${sem} / ${tahunAjaran}</div>
+        </div>
+        <div>
+          <div><span class="inline-block w-28 font-semibold">Ringkasan</span>: Total <strong>${total}</strong> | Sudah <strong>${sudah}</strong> | Belum <strong>${belum}</strong></div>
+          <div><span class="inline-block w-28 font-semibold">Sah Lengkap</span>: <strong>${sah}</strong> murid</div>
+        </div>
+      </div>
+
+      <table class="print-table w-full text-xs border border-slate-800 mb-4">
+        <thead>
+          <tr class="bg-slate-100">
+            <th class="w-9 text-center">No</th>
+            <th class="w-20 text-center">NIS</th>
+            <th>Nama Murid</th>
+            <th class="w-16 text-center">Kelas</th>
+            <th>Guru Pengampu</th>
+            <th class="w-28 text-center">Status Nilai</th>
+            <th class="w-24 text-center">Pengesahan</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+
+      <div class="flex justify-end text-xs mt-4" style="page-break-inside: avoid;">
+        <div class="text-center w-64">
+          <div>${tanggalRapor}</div>
+          <div>Pelapor / Guru Pengampu,</div>
+          <div class="h-14"></div>
+          <div class="font-bold underline">${currentUser ? currentUser.name : '-'}</div>
+          <div>NIP. ${(currentUser && currentUser.nip) ? currentUser.nip : '-'}</div>
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('print-area').innerHTML = html;
+  window.print();
 }
 
 // ==================== DASHBOARD WALI KELAS (TERKUNCI SAMPAI SAH LENGKAP) ====================
@@ -1344,7 +1781,7 @@ function populateStudentDropdown(keepSelectedNis = null) {
 
   stuSel.innerHTML = filtered.map(s => {
     const rec = reportsDB[`${s.nis}_${rombel}_${sem}`];
-    const mark = (rec && rec.saved) ? '✓ ' : '';
+    const mark = (rec && hasAnyScore(rec)) ? '✓ ' : '';
     const rel = normalizeReligion(s.agama);
     const relTag = rel !== 'Islam' ? ` [${rel}]` : '';
     return `<option value="${s.nis}">${mark}${s.nis} - ${s.name}${relTag}</option>`;
@@ -1417,7 +1854,6 @@ function renderAssessmentForm() {
   document.getElementById('quran-subtitle').textContent = `Target Kelas ${rombel} • Semester ${sem} (${curr.quran.length} ${unitLabel})`;
   document.getElementById('ibadah-subtitle').textContent = `Target Kelas ${rombel} • Semester ${sem} (${curr.ibadah.length} Materi)`;
 
-  // Tampilan A.1: Dropdown Jilid/Al-Qur'an untuk PAI, Label tetap untuk Kristen/Katolik
   document.getElementById('bacaan-level-wrap').classList.toggle('hidden', !curr.a1HasLevels);
   const fixedLbl = document.getElementById('bacaan-fixed-label');
   fixedLbl.classList.toggle('hidden', curr.a1HasLevels);
@@ -1427,7 +1863,6 @@ function renderAssessmentForm() {
     fixedLbl.textContent = curr.a1Item;
   }
 
-  // Tombol Tarik Absensi Sholat hanya untuk PAI
   document.getElementById('absensi-pull-buttons').classList.toggle('hidden', !curr.showAbsensiBtn);
 
   const bGrade = rep.quran.__bacaan_grade || '';
@@ -1563,7 +1998,6 @@ function generateAutoNote() {
       else if (weakAkhlak.length > 0) parts.push(`Mohon dukungan orang tua untuk lebih membiasakan kedisiplinan pada aspek ${weakAkhlak.join(', ')}.`);
     }
   } else {
-    // Kristen & Katolik
     const kitab = curr.agama === 'Kristen' ? 'Alkitab' : 'Kitab Suci';
     const bGrade = rep.quran.__bacaan_grade || '';
     if (bGrade) {
