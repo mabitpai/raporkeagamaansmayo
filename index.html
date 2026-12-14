@@ -373,7 +373,7 @@
       <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-6 space-y-5">
 
-          <!-- Card 1: Aspek 1 (Al-Qur'an / Firman Tuhan / Sabda Allah) -->
+          <!-- Card 1: Aspek 1 (Al-Qur'an / Firman Tuhan / Penguasaan Ajaran Gereja) -->
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="bg-emerald-900 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -439,10 +439,10 @@
             <div id="form-ibadah-list" class="p-4 divide-y divide-slate-100"></div>
           </div>
 
-          <!-- Card 3: Akhlak -->
+          <!-- Card 3: Akhlak / Katolisitas -->
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="bg-slate-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-bold text-sm"><i class="fa-solid fa-heart-circle-check text-amber-300 mr-1.5"></i>3. Aspek Akhlak & Nilai-Nilai Religius</h3>
+              <h3 id="card3-title" class="font-bold text-sm"><i class="fa-solid fa-heart-circle-check text-amber-300 mr-1.5"></i>3. Aspek Akhlak & Nilai-Nilai Religius</h3>
               <div class="flex flex-wrap items-center gap-1.5">
                 <div class="flex items-center gap-1">
                   <span class="text-[10px] text-slate-300 font-semibold mr-0.5">Set:</span>
@@ -494,7 +494,7 @@
       </div>
     </section>
 
-    <!-- TAB BARU: REKAP PROGRES PENILAIAN (GURU AGAMA / KEPSEK / ADMIN) -->
+    <!-- TAB REKAP PROGRES PENILAIAN (GURU AGAMA / KEPSEK / ADMIN) -->
     <section id="tab-rekap" class="hidden space-y-5">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
         <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-200">
@@ -762,16 +762,128 @@ const PAKR_BIBLE_READINGS = {
 const PAKR_IBADAH = ["Doa Pembukaan", "Doa Syafaat", "Doa Persembahan", "Doa Penutup"];
 const PAKR_AKHLAK = ["Saling Menolong", "Hidup Rukun di Sekolah", "Menerapkan Sikap Kasih", "Perilaku Sehari-hari"];
 
-const PAKT_BIBLE_READINGS = {
-  '10_Ganjil': ["Kejadian 1:26-27", "Yohanes 3:16", "Efesus 4:22-24", "Mazmur 23:1"],
-  '10_Genap':  ["Yohanes 14:6", "Mazmur 133:1-2", "Matius 27:45-47", "1 Korintus 15:3-4"],
-  '11_Ganjil': ["Roma 8:10-11", "Galatia 3:28", "Lukas 6:46-49", "1 Korintus 16:1-2"],
-  '11_Genap':  ["1 Samuel 18:1-3", "Lukas 7:22-23", "Lukas 8:5-6", "Lukas 9:3-5"],
-  '12_Ganjil': ["Galatia 6:2-3", "Efesus 2:2-3", "Filipi 3:1-3", "Kolose 2:6-7"],
-  '12_Genap':  ["Roma 2:1-2", "Roma 4:1-3", "Yakobus 5:7-9", "1 Petrus 3-5"]
+const PAKT_CURRICULUM = {
+  '10_Ganjil': {
+    quran: [
+      "Sepuluh Perintah Allah (Kel 20:1-17)",
+      "Hukum Utama (Mar. 12:30-31)",
+      "Amal Kasih (Mat 25:34-36)",
+      "Sakramen-sakramen"
+    ],
+    ibadah: [
+      "Doa Tobat",
+      "Doa Harian",
+      "Doa Iman / Credo",
+      "Doa Untuk Keluarga"
+    ],
+    akhlak: [
+      "Pembinaan dan Pengembangan Hati Nurani",
+      "Ketaatan Menjalankan Ibadah Bersama",
+      "Keterlibatan Hidup Menggereja",
+      "Keaktifan Doa Pribadi"
+    ]
+  },
+  '10_Genap': {
+    quran: [
+      "Mewartakan Kerajaan Allah",
+      "Sengsara dan Wafat Yesus",
+      "Sabda Bahagia (Mat 5:3-12)",
+      "Kehadiran Roh Kudus"
+    ],
+    ibadah: [
+      "Doa Rosario",
+      "Doa Jalan Salib",
+      "Ibadah Sabda",
+      "Ekaristi Kudus"
+    ],
+    akhlak: [
+      "Pembinaan Tugas-Tugas Liturgi",
+      "Ketaatan Menjalankan Ibadah Bersama",
+      "Kecakapan Memimpin Ibadah",
+      "Keteladanan Hidup Kasih"
+    ]
+  },
+  '11_Ganjil': {
+    quran: [
+      "Berdoa dengan Tekun (Luk 18:1)",
+      "Doa Bersama (Mat 18:20)",
+      "Hidup Menggereja (1 Kor 12:12-31)",
+      "Menjadi Terang Dunia (Mat 5:13-16)"
+    ],
+    ibadah: [
+      "Ibadah Sabda",
+      "Ekaristi Kudus",
+      "Devosi",
+      "Ibadah Lingkungan"
+    ],
+    akhlak: [
+      "Pembinaan dan Refleksi Iman",
+      "Ketaatan Menjalankan Ibadah Bersama",
+      "Keterlibatan Ikut Retret / Rekoleksi",
+      "Keaktifan dalam Tugas Liturgi"
+    ]
+  },
+  '11_Genap': {
+    quran: [
+      "Hikmat Tugas Pengudusan (1 Pet 2:9-10)",
+      "Arti Sakramen (Kol 1:26, Rom 16:25)",
+      "Gereja Mewartakan (Mat 28:16-20)",
+      "Menjadi Saksi Iman (Kis 1:8)"
+    ],
+    ibadah: [
+      "Melaksanakan Renungan Harian",
+      "Terlibat dalam Doa Lingkungan",
+      "Terlibat dalam Aksi Sosial Rohani",
+      "Tergabung dalam Komunitas Kristiani"
+    ],
+    akhlak: [
+      "Peduli terhadap Kemiskinan",
+      "Peduli terhadap Penderitaan Sesama",
+      "Peduli terhadap Konflik Internal Gereja",
+      "Membangun Paguyuban Gereja"
+    ]
+  },
+  '12_Ganjil': {
+    quran: [
+      "Hidup Keluarga (Mat 19:6)",
+      "Hidup Membiara (Mat 19:12)",
+      "Kerja (Kejadian 1:1-2:3)",
+      "Nilai Hidup Bersama"
+    ],
+    ibadah: [
+      "Mengikuti Paguyuban Katolik",
+      "Mengikuti Aksi Panggilan Hidup",
+      "Mengikuti Rekoleksi / Retret",
+      "Aktif dalam Ekaristi"
+    ],
+    akhlak: [
+      "Pembinaan Pertobatan Ekologis",
+      "Membangun Masyarakat Bermartabat",
+      "Melakukan Kegiatan Sosial",
+      "Aktif dalam Kegiatan Gereja"
+    ]
+  },
+  '12_Genap': {
+    quran: [
+      "Keberagaman Bangsa (Yoh 4:1-42)",
+      "Membangun Perdamaian (Mat 5:9, 21-25; Rom 5:8)",
+      "Dialog (Yoh 14:6)",
+      "Tugas Gereja terhadap Dunia (Mar 12:17)"
+    ],
+    ibadah: [
+      "Mengenal Ekumene",
+      "Melakukan Moderasi Beragama",
+      "Melakukan Pendalaman Iman",
+      "Melakukan Doa Bersama"
+    ],
+    akhlak: [
+      "Pembinaan Aksi Puasa Pembangunan",
+      "Melakukan Kegiatan Sosial Rohani",
+      "Rela Berbagi dan Peduli",
+      "Dialog Iman dan Kehidupan"
+    ]
+  }
 };
-const PAKT_IBADAH = ["Doa Pembukaan", "Doa Umat", "Doa Persembahan", "Doa Penutup"];
-const PAKT_AKHLAK = ["Saling Menolong", "Hidup Rukun di Sekolah", "Menerapkan Sikap Kasih", "Perilaku Sehari-hari"];
 
 const PAI_AKHLAK = ["Sholat Dzuhur Berjamaah","Sholat Ashar Berjamaah","Sholat Jumat / Keputrian","Perilaku Sehari-hari di Sekolah"];
 const PREDICATE_DESC = { 'A': 'Sangat Baik / Sangat Lancar', 'B': 'Baik / Lancar', 'C': 'Cukup / Perlu Bimbingan', 'D': 'Kurang / Belum Tuntas' };
@@ -829,6 +941,7 @@ function getCurriculumFor(agama, rombel, sem) {
       secBTitle: 'B. Aspek Penilaian Ibadah Praktis dan Pembiasaan',
       secBHeader: 'Materi Ibadah Praktis & Doa',
       secCTitle: 'C. Aspek Penilaian Akhlak dan Nilai Religius',
+      secCFormTitle: '3. Aspek Akhlak & Nilai Religius',
       secCHeader: 'Aspek Pembiasaan & Sikap Religius',
       secDTitle: 'D. Catatan Guru Pendidikan Agama Kristen',
       guruLabel: 'Guru Pendidikan Agama Kristen',
@@ -842,32 +955,34 @@ function getCurriculumFor(agama, rombel, sem) {
   }
 
   if (rel === 'Katolik') {
+    const pakt = PAKT_CURRICULUM[key] || { quran: [], ibadah: [], akhlak: [] };
     return {
       agama: 'Katolik',
       twoPages: false,
       mapel: 'Pendidikan Agama Katolik dan Budi Pekerti',
-      secATitle: 'A. Aspek Penilaian Sabda Allah',
-      secAFormTitle: '1. Aspek Penilaian Sabda Allah',
-      a1Title: 'A.1. Membaca dan Memahami Kitab Suci',
+      secATitle: 'A. Aspek Penilaian Penguasaan Ajaran Gereja',
+      secAFormTitle: '1. Aspek Penilaian Penguasaan Ajaran Gereja',
+      a1Title: 'A.1. Membaca dan Memahami Alkitab',
       a1PrintHeader: 'Materi',
-      a1Item: 'Membaca dan memahami Kitab Suci',
+      a1Item: 'Membaca dan memahami Alkitab',
       a1HasLevels: false,
-      bacaanDefault: 'Membaca dan Memahami Kitab Suci',
-      a2Title: 'A.2. Memahami Bacaan Kitab Suci',
-      a2PrintHeader: 'Memahami Bacaan Kitab Suci',
+      bacaanDefault: 'Membaca dan Memahami Alkitab',
+      a2Title: 'A.2. Memahami Bacaan Alkitab',
+      a2PrintHeader: '2. Memahami Bacaan Alkitab',
       a2Prefix: '',
       secBTitle: 'B. Aspek Penilaian Ibadah Praktis dan Pembiasaan',
-      secBHeader: 'Materi Ibadah Praktis & Doa',
-      secCTitle: 'C. Aspek Penilaian Akhlak dan Nilai Religius',
+      secBHeader: 'Materi Ibadah dan Doa Harian',
+      secCTitle: 'C. Aspek Penilaian Katolisitas',
+      secCFormTitle: '3. Aspek Penilaian Katolisitas',
       secCHeader: 'Aspek Pembiasaan & Sikap Religius',
       secDTitle: 'D. Catatan Guru Pendidikan Agama Katolik',
       guruLabel: 'Guru Pendidikan Agama Katolik',
       shortGuruLabel: 'Guru PAK Katolik',
       showAbsensiBtn: false,
-      quran: PAKT_BIBLE_READINGS[key] || [],
+      quran: pakt.quran,
       quranGroups: null,
-      ibadah: PAKT_IBADAH,
-      akhlak: PAKT_AKHLAK
+      ibadah: pakt.ibadah,
+      akhlak: pakt.akhlak
     };
   }
 
@@ -889,6 +1004,7 @@ function getCurriculumFor(agama, rombel, sem) {
     secBTitle: 'B. Aspek Penilaian Ibadah Praktis dan Pembiasaan',
     secBHeader: 'Materi Ibadah Praktis & Doa Harian',
     secCTitle: 'C. Aspek Penilaian Akhlak dan Nilai-Nilai Religius',
+    secCFormTitle: '3. Aspek Akhlak & Nilai-Nilai Religius',
     secCHeader: 'Aspek Pembiasaan & Sikap Religius',
     secDTitle: 'D. Catatan Guru Pendidikan Agama Islam',
     guruLabel: 'Guru Pendidikan Agama Islam',
@@ -933,17 +1049,11 @@ function getReligionBadgeHtml(agama) {
 function getBacaanDesc(agama, level, grade) {
   const rel = normalizeReligion(agama);
   if (!grade) return 'Belum dinilai';
-  if (rel === 'Kristen') {
+  if (rel === 'Kristen' || rel === 'Katolik') {
     if (grade === 'A') return 'Sangat baik dalam membaca dan memahami isi Alkitab';
     if (grade === 'B') return 'Baik dalam membaca dan memahami isi Alkitab';
     if (grade === 'C') return 'Cukup memahami bacaan Alkitab, perlu pendampingan rutin';
     return 'Masih perlu bimbingan intensif dalam membaca dan memahami Alkitab';
-  }
-  if (rel === 'Katolik') {
-    if (grade === 'A') return 'Sangat baik dalam membaca dan memahami isi Kitab Suci';
-    if (grade === 'B') return 'Baik dalam membaca dan memahami isi Kitab Suci';
-    if (grade === 'C') return 'Cukup memahami bacaan Kitab Suci, perlu pendampingan rutin';
-    return 'Masih perlu bimbingan intensif dalam membaca dan memahami Kitab Suci';
   }
   if (level === "Al-Qur'an") {
     if (grade === 'A') return "Mampu membaca Al-Qur'an dengan sangat lancar dan sesuai kaidah tajwid";
@@ -1076,11 +1186,12 @@ async function handleRaporCheck(e) {
     const isIslam = rel === 'Islam';
     const isKristen = rel === 'Kristen';
 
-    const labelBacaan = isIslam ? "📖 Kemampuan Membaca Al-Qur'an" : (isKristen ? "📖 Membaca & Memahami Alkitab" : "📖 Membaca & Memahami Kitab Suci");
-    const labelTarget = isIslam ? "🌟 Progres Hafalan Surat Pendek" : (isKristen ? "🌟 Progres Pemahaman Bacaan Alkitab" : "🌟 Progres Pemahaman Bacaan Kitab Suci");
-    const unitTarget = isIslam ? "Surat" : "Bacaan";
-    const labelReview = isIslam ? "📌 Daftar Surat yang Perlu Murojaah / Belum Setor:" : (isKristen ? "📌 Bacaan Alkitab yang Perlu Diperdalam:" : "📌 Bacaan Kitab Suci yang Perlu Diperdalam:");
+    const labelBacaan = isIslam ? "📖 Kemampuan Membaca Al-Qur'an" : "📖 Membaca & Memahami Alkitab";
+    const labelTarget = isIslam ? "🌟 Progres Hafalan Surat Pendek" : (isKristen ? "🌟 Progres Pemahaman Bacaan Alkitab" : "🌟 Progres Penguasaan Ajaran Gereja");
+    const unitTarget = isIslam ? "Surat" : (isKristen ? "Bacaan" : "Materi");
+    const labelReview = isIslam ? "📌 Daftar Surat yang Perlu Murojaah / Belum Setor:" : (isKristen ? "📌 Bacaan Alkitab yang Perlu Diperdalam:" : "📌 Materi Ajaran Gereja yang Perlu Diperdalam:");
     const prefixItem = isIslam ? "QS. " : "";
+    const labelAkhlakBox = rel === 'Katolik' ? "✝️ Aspek Katolisitas" : "✨ Akhlak &amp; Nilai Religius";
     const labelCatatan = isIslam ? "Catatan Guru PAI:" : (isKristen ? "Catatan Guru PAK Kristen:" : "Catatan Guru PAK Katolik:");
 
     if (!data.hasReport) {
@@ -1128,7 +1239,7 @@ async function handleRaporCheck(e) {
           <div class="space-y-1">${data.ibadahList.map(i => `<div class="flex justify-between border-b border-slate-100 pb-1"><span>${i.nama}</span><strong class="text-teal-800">${i.predikat}</strong></div>`).join('')}</div>
         </div>
         <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
-          <div class="font-extrabold text-slate-800 mb-2">✨ Akhlak &amp; Nilai Religius</div>
+          <div class="font-extrabold text-slate-800 mb-2">${labelAkhlakBox}</div>
           <div class="space-y-1">${data.akhlakList.map(a => `<div class="flex justify-between border-b border-slate-100 pb-1"><span>${a.nama}</span><strong class="text-emerald-800">${a.predikat}</strong></div>`).join('')}</div>
         </div>
       </div>
@@ -1846,11 +1957,12 @@ function renderAssessmentForm() {
   const isGuruMapel = ['GURU_PAI', 'GURU_PAKR', 'GURU_PAKT'].includes(role);
 
   document.getElementById('card1-title').innerHTML = `<i class="fa-solid fa-book-open text-amber-300 mr-1.5"></i>${curr.secAFormTitle}`;
+  document.getElementById('card3-title').innerHTML = `<i class="fa-solid fa-heart-circle-check text-amber-300 mr-1.5"></i>${curr.secCFormTitle}`;
   document.getElementById('a1-section-title').innerHTML = `<i class="fa-solid fa-book-open-reader mr-1"></i>${curr.a1Title}`;
   document.getElementById('a2-section-title').textContent = curr.a2Title;
   document.getElementById('card4-title').innerHTML = `<i class="fa-solid fa-comment-dots text-emerald-700 mr-1.5"></i>4. Catatan ${curr.guruLabel}`;
 
-  const unitLabel = curr.agama === 'Islam' ? 'Surat' : 'Bacaan';
+  const unitLabel = curr.agama === 'Islam' ? 'Surat' : (curr.agama === 'Kristen' ? 'Bacaan' : 'Materi');
   document.getElementById('quran-subtitle').textContent = `Target Kelas ${rombel} • Semester ${sem} (${curr.quran.length} ${unitLabel})`;
   document.getElementById('ibadah-subtitle').textContent = `Target Kelas ${rombel} • Semester ${sem} (${curr.ibadah.length} Materi)`;
 
@@ -1998,19 +2110,22 @@ function generateAutoNote() {
       else if (weakAkhlak.length > 0) parts.push(`Mohon dukungan orang tua untuk lebih membiasakan kedisiplinan pada aspek ${weakAkhlak.join(', ')}.`);
     }
   } else {
-    const kitab = curr.agama === 'Kristen' ? 'Alkitab' : 'Kitab Suci';
+    const isKatolik = curr.agama === 'Katolik';
     const bGrade = rep.quran.__bacaan_grade || '';
     if (bGrade) {
-      if (bGrade === 'A') parts.push(`Ananda ${nama} menunjukkan kemampuan yang sangat baik dalam membaca dan memahami ${kitab}.`);
-      else if (bGrade === 'B') parts.push(`Ananda ${nama} sudah mampu membaca dan memahami ${kitab} dengan baik, terus tingkatkan ketekunan mendalami firman.`);
-      else parts.push(`Ananda ${nama} masih perlu pendampingan rutin agar semakin lancar dan mendalam dalam membaca serta memahami ${kitab}.`);
+      if (bGrade === 'A') parts.push(`Ananda ${nama} menunjukkan kemampuan yang sangat baik dalam membaca dan memahami Alkitab.`);
+      else if (bGrade === 'B') parts.push(`Ananda ${nama} sudah mampu membaca dan memahami Alkitab dengan baik, terus tingkatkan ketekunan mendalami firman.`);
+      else parts.push(`Ananda ${nama} masih perlu pendampingan rutin agar semakin lancar dan mendalam dalam membaca serta memahami Alkitab.`);
     }
 
     const gradedReadings = curr.quran.filter(s => rep.quran[s]);
     const weakReadings = curr.quran.filter(s => rep.quran[s] === 'C' || rep.quran[s] === 'D');
     if (gradedReadings.length > 0) {
-      if (weakReadings.length === 0 && gradedReadings.length === curr.quran.length) parts.push(`Seluruh bacaan ${kitab} yang ditargetkan semester ini telah dipahami dengan baik.`);
-      else if (weakReadings.length > 0) parts.push(`Pada pendalaman bacaan ${kitab}, ananda perlu mendalami kembali bagian ${weakReadings.join(', ')}.`);
+      if (weakReadings.length === 0 && gradedReadings.length === curr.quran.length) {
+        parts.push(isKatolik ? `Seluruh materi penguasaan ajaran Gereja semester ini telah dipahami dengan baik.` : `Seluruh bacaan Alkitab yang ditargetkan semester ini telah dipahami dengan baik.`);
+      } else if (weakReadings.length > 0) {
+        parts.push(isKatolik ? `Pada penguasaan ajaran Gereja, ananda perlu mendalami kembali materi ${weakReadings.join(', ')}.` : `Pada pendalaman bacaan Alkitab, ananda perlu mendalami kembali bagian ${weakReadings.join(', ')}.`);
+      }
     }
 
     const gradedIbadah = curr.ibadah.filter(i => rep.ibadah[i]);
@@ -2023,8 +2138,11 @@ function generateAutoNote() {
     const gradedAkhlak = curr.akhlak.filter(a => rep.akhlak[a]);
     const weakAkhlak = curr.akhlak.filter(a => rep.akhlak[a] === 'C' || rep.akhlak[a] === 'D');
     if (gradedAkhlak.length > 0) {
-      if (weakAkhlak.length === 0 && gradedAkhlak.length === curr.akhlak.length) parts.push(`Pertahankan sikap kasih, kerukunan, dan teladan perilaku yang baik di sekolah maupun di lingkungan keluarga.`);
-      else if (weakAkhlak.length > 0) parts.push(`Mohon dukungan orang tua untuk terus membimbing pembiasaan sikap pada aspek ${weakAkhlak.join(', ')}.`);
+      if (weakAkhlak.length === 0 && gradedAkhlak.length === curr.akhlak.length) {
+        parts.push(isKatolik ? `Pertahankan semangat hidup menggereja, sikap kasih, dan penghayatan nilai Katolisitas di sekolah maupun di lingkungan keluarga.` : `Pertahankan sikap kasih, kerukunan, dan teladan perilaku yang baik di sekolah maupun di lingkungan keluarga.`);
+      } else if (weakAkhlak.length > 0) {
+        parts.push(`Mohon dukungan orang tua untuk terus membimbing pembiasaan sikap pada aspek ${weakAkhlak.join(', ')}.`);
+      }
     }
   }
 
