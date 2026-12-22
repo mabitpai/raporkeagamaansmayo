@@ -22,7 +22,26 @@
       font-weight: 800; letter-spacing: 0.14em; line-height: 1.5; text-transform: uppercase; white-space: nowrap;
     }
     .rapor-content { position: relative; z-index: 1; }
-    .qr-box svg { width: 60px; height: 60px; display: block; }
+    .qr-box svg { width: 58px; height: 58px; display: block; }
+
+    /* Tabel Pengesahan Permanen Anti-Tumpuk (3 Kolom Fixed) */
+    table.sig-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      margin-top: 10px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    table.sig-table td {
+      width: 33.333%;
+      text-align: center;
+      vertical-align: top;
+      border: none !important;
+      padding: 2px 4px !important;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
 
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -31,7 +50,7 @@
       .print-only { display: block !important; }
       .rapor-page {
         width: 210mm; height: 297mm; padding: 9mm 14mm; margin: 0 auto;
-        box-shadow: none !important; border: none !important; font-size: 9.8pt; color: #000 !important;
+        box-shadow: none !important; border: none !important; font-size: 9.6pt; color: #000 !important;
         page-break-after: always; break-after: page; position: relative; overflow: hidden; box-sizing: border-box;
       }
       .rapor-page:last-child { page-break-after: auto; break-after: auto; }
@@ -43,7 +62,9 @@
       .rekap-print-page thead { display: table-header-group; }
       .rekap-print-page tr { page-break-inside: avoid; break-inside: avoid; }
       table.print-table { border-collapse: collapse; width: 100%; }
-      table.print-table th, table.print-table td { border: 1px solid #1e293b !important; padding: 3px 6px !important; font-size: 8.8pt !important; }
+      table.print-table th, table.print-table td { border: 1px solid #1e293b !important; padding: 3px 6px !important; font-size: 8.6pt !important; }
+      table.sig-table { width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; }
+      table.sig-table td { width: 33.333% !important; border: none !important; padding: 2px 4px !important; font-size: 8.8pt !important; }
       @page { size: A4 portrait; margin: 0; }
     }
   </style>
@@ -75,7 +96,7 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
-    <!-- KOTAK CEK PROGRES MANDIRI ORANG TUA / MURID VIA NIS (TAMPIL SAJA, TANPA CETAK) -->
+    <!-- KOTAK CEK PROGRES MANDIRI ORANG TUA / MURID VIA NIS -->
     <section class="bg-white rounded-2xl shadow-sm border border-emerald-200 overflow-hidden">
       <div class="bg-emerald-900 text-white px-5 py-4">
         <div class="flex items-center gap-2">
@@ -252,7 +273,7 @@
 
   <main class="max-w-7xl mx-auto px-4 py-6">
 
-    <!-- TAB KHUSUS WALI KELAS: PANTAU & CETAK PDF (TERKUNCI SAMPAI SAH LENGKAP) -->
+    <!-- TAB KHUSUS WALI KELAS: PANTAU & CETAK PDF -->
     <section id="tab-walikelas" class="hidden space-y-5">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
@@ -291,7 +312,7 @@
       </div>
     </section>
 
-    <!-- TAB 1: INPUT PENILAIAN & PRATINJAU RAPOR (GURU AGAMA / KEPSEK / ADMIN) -->
+    <!-- TAB 1: INPUT PENILAIAN & PRATINJAU RAPOR -->
     <section id="tab-input" class="space-y-5">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
         <div class="md:col-span-2">
@@ -494,7 +515,7 @@
       </div>
     </section>
 
-    <!-- TAB REKAP PROGRES PENILAIAN (GURU AGAMA / KEPSEK / ADMIN) -->
+    <!-- TAB REKAP PROGRES PENILAIAN -->
     <section id="tab-rekap" class="hidden space-y-5">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
         <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-200">
@@ -516,7 +537,6 @@
           </div>
         </div>
 
-        <!-- Filter Rekap -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
           <div>
             <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Kelas / Rombel</label>
@@ -550,7 +570,6 @@
           </div>
         </div>
 
-        <!-- 4 Kartu Ringkasan -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
             <div class="text-[10px] font-bold uppercase text-slate-500">Total Murid</div>
@@ -570,10 +589,8 @@
           </div>
         </div>
 
-        <!-- Ringkasan Cepat Per Kelas -->
         <div id="rekap-class-summary" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2"></div>
 
-        <!-- Tabel Daftar Murid -->
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
@@ -633,31 +650,297 @@
         </div>
       </div>
     </section>
-
-    <!-- TAB 3: PANEL ADMIN -->
-    <section id="tab-admin" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+<!-- TAB 3: PANEL ADMIN TERPUSAT (4 SUB-TAB) -->
+    <section id="tab-admin" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
-            <h2 class="text-lg font-extrabold text-slate-800">Pengaturan Identitas & Tanggal Cetak Rapor (Terpusat di Sheet)</h2>
-            <p class="text-xs text-slate-500">Perubahan yang disimpan di sini akan otomatis berlaku untuk seluruh Guru Agama, Wali Kelas & Kepala Sekolah.</p>
+            <span class="text-xs font-bold uppercase text-emerald-700 tracking-wider">Pusat Kendali SIGIATS (Tanpa Buka Spreadsheet)</span>
+            <h2 class="text-xl font-extrabold text-slate-800">Panel Admin Terpusat</h2>
           </div>
-          <button onclick="saveSchoolConfigToCloud()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2 rounded-xl text-xs shadow-sm">
-            <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Simpan ke Google Sheet
-          </button>
+          <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl">
+            <button type="button" onclick="switchAdminSubTab('config')" id="adm-subbtn-config" class="px-3 py-2 rounded-lg text-xs font-extrabold bg-emerald-800 text-white shadow-sm transition">
+              <i class="fa-solid fa-sliders mr-1"></i>Identitas & QR
+            </button>
+            <button type="button" onclick="switchAdminSubTab('students')" id="adm-subbtn-students" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+              <i class="fa-solid fa-user-graduate mr-1"></i>Kelola Murid
+            </button>
+            <button type="button" onclick="switchAdminSubTab('users')" id="adm-subbtn-users" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+              <i class="fa-solid fa-users-gear mr-1"></i>Akun & Wali Kelas
+            </button>
+            <button type="button" onclick="switchAdminSubTab('curriculum')" id="adm-subbtn-curriculum" class="px-3 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+              <i class="fa-solid fa-book-bookmark mr-1"></i>Materi / Kurikulum
+            </button>
+          </div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Nama Satuan Pendidikan</label>
-            <input id="cfg-school-name" type="text" value="SMA NEGERI 1 YOSOWILANGUN" oninput="renderRaporPreviewSafe()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold">
+
+        <!-- SUB-TAB 1: IDENTITAS & LINK QR -->
+        <div id="adm-panel-config" class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-sm text-slate-800">Identitas Sekolah, Tanggal Rapor &amp; Link Verifikasi QR</h3>
+              <p class="text-xs text-slate-500">Seluruh perubahan otomatis berlaku untuk semua Guru, Wali Kelas, dan Kepala Sekolah.</p>
+            </div>
+            <button onclick="saveSchoolConfigToCloud()" id="btn-save-cfg" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2 rounded-xl text-xs shadow-sm">
+              <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Simpan Semua Pengaturan
+            </button>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Tahun Pelajaran</label>
-            <input id="cfg-tahun-ajaran" type="text" value="2026/2027" oninput="renderRaporPreviewSafe()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold">
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Nama Satuan Pendidikan</label>
+              <input id="cfg-school-name" type="text" value="SMA NEGERI 1 YOSOWILANGUN" oninput="renderRaporPreviewSafe()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Tahun Pelajaran</label>
+              <input id="cfg-tahun-ajaran" type="text" value="2026/2027" oninput="renderRaporPreviewSafe()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Tempat & Tanggal Cetak Rapor</label>
+              <input id="cfg-tanggal-rapor" type="text" value="Lumajang, 18 Desember 2026" oninput="renderRaporPreviewSafe()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold">
+            </div>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">Tempat & Tanggal Cetak Rapor</label>
-            <input id="cfg-tanggal-rapor" type="text" value="Lumajang, 18 Desember 2026" oninput="renderRaporPreviewSafe()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold">
+
+          <div class="pt-4 border-t border-slate-200 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase text-emerald-800 tracking-wide">Tautan Google Docs Pengesahan QR Code (Gunakan akhiran /preview)</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">QR Kepala Sekolah (Ujang Fahmi Abdillah)</label>
+                <input id="cfg-qr-kepsek" type="url" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-[11px]">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">QR Guru PAI — Dr. Abdul Muis</label>
+                <input id="cfg-qr-am" type="url" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-[11px]">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">QR Guru PAI — Sri Lestari</label>
+                <input id="cfg-qr-sl" type="url" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-[11px]">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">QR Guru PAI — Koyum</label>
+                <input id="cfg-qr-km" type="url" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-[11px]">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">QR Guru PAK Kristen — Isora Laksanasari</label>
+                <input id="cfg-qr-il" type="url" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-[11px]">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-600 mb-1">QR Guru PAK Katolik — Sumadi</label>
+                <input id="cfg-qr-su" type="url" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-[11px]">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: KELOLA MURID (SATUAN & MASSAL) -->
+        <div id="adm-panel-students" class="hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <h3 class="font-extrabold text-xs uppercase text-emerald-800"><i class="fa-solid fa-user-plus mr-1"></i>Tambah / Edit Murid Satuan</h3>
+              <input type="hidden" id="adm-stu-oldnis">
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">NIS</label>
+                  <input id="adm-stu-nis" type="text" placeholder="Contoh: 9567" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-bold">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Nama Lengkap</label>
+                  <input id="adm-stu-name" type="text" placeholder="Nama Murid" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-bold">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Rombel / Kelas</label>
+                  <select id="adm-stu-rombel" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-bold"></select>
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Agama</label>
+                  <select id="adm-stu-agama" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-bold">
+                    <option value="Islam">Islam</option>
+                    <option value="Kristen">Kristen</option>
+                    <option value="Katolik">Katolik</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="adminSaveSingleStudent()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 rounded-lg text-xs">
+                  <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Murid
+                </button>
+                <button onclick="adminResetStudentForm()" class="px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-lg text-xs">Reset</button>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2.5">
+              <h3 class="font-extrabold text-xs uppercase text-sky-900"><i class="fa-solid fa-file-import mr-1"></i>Import Massal Murid (Copy-Paste Excel)</h3>
+              <p class="text-[11px] text-slate-600">Format tiap baris: <strong>NIS [Tab/Koma] Nama [Tab/Koma] Rombel [Tab/Koma] Agama</strong>. (Agama boleh dikosongkan, otomatis Islam; NIS yang sudah ada akan diperbarui).</p>
+              <textarea id="adm-stu-bulk" rows="4" placeholder="9567	Ahmad Fauzan	X-1	Islam&#10;9568	Maria Clara	X-1	Katolik" class="w-full rounded-lg border border-sky-300 bg-white p-2.5 font-mono text-[11px]"></textarea>
+              <button onclick="adminBulkImportStudents()" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-bold py-2 rounded-lg text-xs">
+                <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Import Massal ke Master_Siswa
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <input id="adm-stu-search" oninput="renderAdminStudentsTable()" type="text" placeholder="Cari NIS atau Nama Murid..." class="rounded-lg border border-slate-300 px-3 py-2 font-semibold">
+              <select id="adm-stu-filter-rombel" onchange="renderAdminStudentsTable()" class="rounded-lg border border-slate-300 px-3 py-2 font-bold"></select>
+              <select id="adm-stu-filter-agama" onchange="renderAdminStudentsTable()" class="rounded-lg border border-slate-300 px-3 py-2 font-bold">
+                <option value="ALL">Semua Agama</option>
+                <option value="Islam">Islam</option>
+                <option value="Kristen">Kristen</option>
+                <option value="Katolik">Katolik</option>
+              </select>
+            </div>
+            <div class="text-[11px] text-slate-500 font-semibold" id="adm-stu-count-info">Menampilkan 0 murid</div>
+            <div class="overflow-x-auto max-h-[420px] overflow-y-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="sticky top-0 bg-slate-100 text-slate-700 uppercase">
+                  <tr>
+                    <th class="p-2.5 border w-10 text-center">No</th>
+                    <th class="p-2.5 border">NIS</th>
+                    <th class="p-2.5 border">Nama Murid</th>
+                    <th class="p-2.5 border text-center">Rombel</th>
+                    <th class="p-2.5 border text-center">Agama</th>
+                    <th class="p-2.5 border text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-stu-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: KELOLA AKUN & WALI KELAS -->
+        <div id="adm-panel-users" class="hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <h3 class="font-extrabold text-xs uppercase text-emerald-800"><i class="fa-solid fa-user-shield mr-1"></i>Tambah / Edit Akun (Guru / Wali Kelas)</h3>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Username / Kode Login</label>
+                  <input id="adm-usr-username" type="text" placeholder="Contoh: WK_X1" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-bold">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Password</label>
+                  <input id="adm-usr-password" type="text" placeholder="Password login" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-bold">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Role / Peran</label>
+                  <select id="adm-usr-role" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-bold">
+                    <option value="WALI_KELAS">WALI_KELAS</option>
+                    <option value="GURU_PAI">GURU_PAI</option>
+                    <option value="GURU_PAKR">GURU_PAKR</option>
+                    <option value="GURU_PAKT">GURU_PAKT</option>
+                    <option value="KEPSEK">KEPSEK</option>
+                    <option value="ADMIN">ADMIN</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Kelas Ampuan / Binaan</label>
+                  <input id="adm-usr-classes" type="text" placeholder="Contoh: X-1 atau ALL" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-bold">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">Nama Lengkap &amp; Gelar</label>
+                  <input id="adm-usr-name" type="text" placeholder="Nama lengkap" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-bold">
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 mb-1">NIP</label>
+                  <input id="adm-usr-nip" type="text" placeholder="- jika non-ASN" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-bold">
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="adminSaveSingleUser()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 rounded-lg text-xs">
+                  <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Akun
+                </button>
+                <button onclick="adminResetUserForm()" class="px-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-lg text-xs">Reset</button>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2.5">
+              <h3 class="font-extrabold text-xs uppercase text-sky-900"><i class="fa-solid fa-users-line mr-1"></i>Import Massal Wali Kelas / Akun</h3>
+              <p class="text-[11px] text-slate-600">Format tiap baris (pisahkan dengan Tab atau Koma): <strong>Username, Password, Role, Nama Lengkap, NIP, Kelas</strong>.</p>
+              <textarea id="adm-usr-bulk" rows="5" placeholder="WK_X1	123456	WALI_KELAS	Budi Santoso, S.Pd	19800101...	X-1&#10;WK_X2	123456	WALI_KELAS	Siti Aminah, S.Pd	-	X-2" class="w-full rounded-lg border border-sky-300 bg-white p-2.5 font-mono text-[11px]"></textarea>
+              <button onclick="adminBulkImportUsers()" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-bold py-2 rounded-lg text-xs">
+                <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Import Massal ke Sheet Users
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Daftar Akun Aktif di Sheet <code>Users</code></span>
+            <button onclick="loadAdminUsers()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+              <i class="fa-solid fa-rotate mr-1"></i> Muat Ulang Akun
+            </button>
+          </div>
+          <div class="overflow-x-auto max-h-[380px] overflow-y-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 bg-slate-100 text-slate-700 uppercase">
+                <tr>
+                  <th class="p-2.5 border">Username</th>
+                  <th class="p-2.5 border">Password</th>
+                  <th class="p-2.5 border">Role</th>
+                  <th class="p-2.5 border">Nama Lengkap</th>
+                  <th class="p-2.5 border">Kelas</th>
+                  <th class="p-2.5 border text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adm-usr-tbody">
+                <tr><td colspan="6" class="p-6 text-center text-slate-400">Memuat daftar akun...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 4: KELOLA MATERI / KURIKULUM DINAMIS -->
+        <div id="adm-panel-curriculum" class="hidden space-y-4">
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            <i class="fa-solid fa-triangle-exclamation mr-1"></i>
+            <strong>Catatan Penting:</strong> Perubahan materi di sini tersimpan di tab <code>Master_Materi</code> dan langsung dipakai di Form Input, Cetak Rapor, serta Cek NIS. Hindari mengganti teks nama materi yang sudah telanjur dinilai di semester berjalan agar nilai lama tidak tampak kosong.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Agama</label>
+              <select id="adm-cur-agama" onchange="loadAdminCurriculumEditor()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-bold">
+                <option value="Islam">Islam (PAI)</option>
+                <option value="Kristen">Kristen (PAK Kristen)</option>
+                <option value="Katolik">Katolik (PAK Katolik)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Tingkat Kelas</label>
+              <select id="adm-cur-grade" onchange="loadAdminCurriculumEditor()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-bold">
+                <option value="10">Kelas X</option>
+                <option value="11">Kelas XI</option>
+                <option value="12">Kelas XII</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Semester</label>
+              <select id="adm-cur-sem" onchange="loadAdminCurriculumEditor()" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 font-bold">
+                <option value="Ganjil">Ganjil</option>
+                <option value="Genap">Genap</option>
+              </select>
+            </div>
+            <button onclick="saveAdminCurriculum()" id="btn-save-cur" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 px-4 rounded-lg shadow-sm">
+              <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Simpan Materi
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div>
+              <label class="block font-extrabold text-emerald-900 mb-1">Aspek A (1 materi per baris)</label>
+              <p class="text-[10px] text-slate-500 mb-1.5">Surat Pendek / Bacaan Alkitab / Ajaran Gereja</p>
+              <textarea id="adm-cur-quran" rows="10" class="w-full rounded-xl border border-slate-300 p-3 font-mono text-[11px] leading-relaxed"></textarea>
+            </div>
+            <div>
+              <label class="block font-extrabold text-teal-900 mb-1">Aspek B — Ibadah Praktis (1 materi per baris)</label>
+              <p class="text-[10px] text-slate-500 mb-1.5">Materi Ibadah Praktis &amp; Doa Harian</p>
+              <textarea id="adm-cur-ibadah" rows="10" class="w-full rounded-xl border border-slate-300 p-3 font-mono text-[11px] leading-relaxed"></textarea>
+            </div>
+            <div>
+              <label class="block font-extrabold text-slate-800 mb-1">Aspek C — Akhlak / Katolisitas (1 materi per baris)</label>
+              <p class="text-[10px] text-slate-500 mb-1.5">Pembiasaan, Sikap Religius / Katolisitas</p>
+              <textarea id="adm-cur-akhlak" rows="10" class="w-full rounded-xl border border-slate-300 p-3 font-mono text-[11px] leading-relaxed"></textarea>
+            </div>
           </div>
         </div>
       </div>
@@ -668,7 +951,7 @@
 <!-- ==================== AREA CETAK KHUSUS A4 ==================== -->
 <div id="print-area" class="hidden print-only"></div>
 
-<!-- ==================== MODAL IMPORT MURID MASSAL ==================== -->
+<!-- ==================== MODAL IMPORT MURID MASSAL (TAB INPUT) ==================== -->
 <div id="modal-bulk-import" class="fixed inset-0 z-50 hidden bg-slate-900/75 flex items-center justify-center p-4 no-print">
   <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
     <div class="bg-sky-800 text-white px-5 py-4 flex items-center justify-between">
@@ -690,19 +973,22 @@
 <script>
 const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwxxEX6agmAD5LQWHEg_iJ4bhgE71sKvxEZEQwnICG2o1dpSathuoPeDXBF7je9fa3gIw/exec';
 
-// Referensi Guru Pengampu & QR Pengesahan
+// Referensi Guru Pengampu & QR Pengesahan (bisa ditimpa dari Panel Admin)
 const GURU_PAI_REF = [
   {
+    code: 'qrGuruAM',
     name: 'Dr. Abdul Muis, M.Pd.I.', nip: '198601012010011033', agama: 'Islam',
     classes: ['X-1','X-2','X-3','X-4','XII-1','XII-2','XII-3','XII-4'],
     signUrl: 'https://docs.google.com/document/d/1Ylog3-3eveHI4CVbOlteVE4qg7AC9xcHum6_Te-hsik/preview'
   },
   {
+    code: 'qrGuruSL',
     name: 'Sri Lestari, S.Ag., S.Pd.I', nip: '197408122010012007', agama: 'Islam',
     classes: ['X-5','X-6','X-7','X-8','XII-5','XII-6','XII-7','XII-8'],
     signUrl: 'https://docs.google.com/document/d/1L1K41boz2vNBenoIwHx-VjIbUQ8caHop24bF-THWdlY/preview'
   },
   {
+    code: 'qrGuruKM',
     name: 'Koyum, S.Pd.I', nip: '198412202024212001', agama: 'Islam',
     classes: ['XI-1','XI-2','XI-3','XI-4','XI-5','XI-6','XI-7','XI-8'],
     signUrl: 'https://docs.google.com/document/d/1TeGS7yV1ap9nSc0PqmvQMU8mkWU4VrApkwr57Bhz-XM/preview'
@@ -710,11 +996,13 @@ const GURU_PAI_REF = [
 ];
 
 const GURU_PAKR_REF = {
+  code: 'qrGuruIL',
   name: 'Isora Laksanasari', nip: '198312142025212004', agama: 'Kristen', classes: ['ALL (Murid Kristen)'],
   signUrl: 'https://docs.google.com/document/d/1aoD7ECpm5CEOqLtM4pHEyNN0dl-7zRysmI3JSZ0HtZY/preview'
 };
 
 const GURU_PAKT_REF = {
+  code: 'qrGuruSU',
   name: 'Sumadi', nip: '-', agama: 'Katolik', classes: ['ALL (Murid Katolik)'],
   signUrl: 'https://docs.google.com/document/d/1Gsh-av7E1Vt4S_6Y4iO03k_vKma1fYQJ_AZwPnjm0h4/preview'
 };
@@ -731,7 +1019,7 @@ const ALL_ROMBELS = [
   'XII-1','XII-2','XII-3','XII-4','XII-5','XII-6','XII-7','XII-8'
 ];
 
-// ==================== KURIKULUM MODULAR (ISLAM, KRISTEN, KATOLIK) ====================
+// ==================== KURIKULUM DEFAULT (BISA DITIMPA DARI PANEL ADMIN) ====================
 const PAI_CURRICULUM = {
   '10_Ganjil': {
     twoPages: true,
@@ -764,124 +1052,34 @@ const PAKR_AKHLAK = ["Saling Menolong", "Hidup Rukun di Sekolah", "Menerapkan Si
 
 const PAKT_CURRICULUM = {
   '10_Ganjil': {
-    quran: [
-      "Sepuluh Perintah Allah (Kel 20:1-17)",
-      "Hukum Utama (Mar. 12:30-31)",
-      "Amal Kasih (Mat 25:34-36)",
-      "Sakramen-sakramen"
-    ],
-    ibadah: [
-      "Doa Tobat",
-      "Doa Harian",
-      "Doa Iman / Credo",
-      "Doa Untuk Keluarga"
-    ],
-    akhlak: [
-      "Pembinaan dan Pengembangan Hati Nurani",
-      "Ketaatan Menjalankan Ibadah Bersama",
-      "Keterlibatan Hidup Menggereja",
-      "Keaktifan Doa Pribadi"
-    ]
+    quran: ["Sepuluh Perintah Allah (Kel 20:1-17)", "Hukum Utama (Mar. 12:30-31)", "Amal Kasih (Mat 25:34-36)", "Sakramen-sakramen"],
+    ibadah: ["Doa Tobat", "Doa Harian", "Doa Iman / Credo", "Doa Untuk Keluarga"],
+    akhlak: ["Pembinaan dan Pengembangan Hati Nurani", "Ketaatan Menjalankan Ibadah Bersama", "Keterlibatan Hidup Menggereja", "Keaktifan Doa Pribadi"]
   },
   '10_Genap': {
-    quran: [
-      "Mewartakan Kerajaan Allah",
-      "Sengsara dan Wafat Yesus",
-      "Sabda Bahagia (Mat 5:3-12)",
-      "Kehadiran Roh Kudus"
-    ],
-    ibadah: [
-      "Doa Rosario",
-      "Doa Jalan Salib",
-      "Ibadah Sabda",
-      "Ekaristi Kudus"
-    ],
-    akhlak: [
-      "Pembinaan Tugas-Tugas Liturgi",
-      "Ketaatan Menjalankan Ibadah Bersama",
-      "Kecakapan Memimpin Ibadah",
-      "Keteladanan Hidup Kasih"
-    ]
+    quran: ["Mewartakan Kerajaan Allah", "Sengsara dan Wafat Yesus", "Sabda Bahagia (Mat 5:3-12)", "Kehadiran Roh Kudus"],
+    ibadah: ["Doa Rosario", "Doa Jalan Salib", "Ibadah Sabda", "Ekaristi Kudus"],
+    akhlak: ["Pembinaan Tugas-Tugas Liturgi", "Ketaatan Menjalankan Ibadah Bersama", "Kecakapan Memimpin Ibadah", "Keteladanan Hidup Kasih"]
   },
   '11_Ganjil': {
-    quran: [
-      "Berdoa dengan Tekun (Luk 18:1)",
-      "Doa Bersama (Mat 18:20)",
-      "Hidup Menggereja (1 Kor 12:12-31)",
-      "Menjadi Terang Dunia (Mat 5:13-16)"
-    ],
-    ibadah: [
-      "Ibadah Sabda",
-      "Ekaristi Kudus",
-      "Devosi",
-      "Ibadah Lingkungan"
-    ],
-    akhlak: [
-      "Pembinaan dan Refleksi Iman",
-      "Ketaatan Menjalankan Ibadah Bersama",
-      "Keterlibatan Ikut Retret / Rekoleksi",
-      "Keaktifan dalam Tugas Liturgi"
-    ]
+    quran: ["Berdoa dengan Tekun (Luk 18:1)", "Doa Bersama (Mat 18:20)", "Hidup Menggereja (1 Kor 12:12-31)", "Menjadi Terang Dunia (Mat 5:13-16)"],
+    ibadah: ["Ibadah Sabda", "Ekaristi Kudus", "Devosi", "Ibadah Lingkungan"],
+    akhlak: ["Pembinaan dan Refleksi Iman", "Ketaatan Menjalankan Ibadah Bersama", "Keterlibatan Ikut Retret / Rekoleksi", "Keaktifan dalam Tugas Liturgi"]
   },
   '11_Genap': {
-    quran: [
-      "Hikmat Tugas Pengudusan (1 Pet 2:9-10)",
-      "Arti Sakramen (Kol 1:26, Rom 16:25)",
-      "Gereja Mewartakan (Mat 28:16-20)",
-      "Menjadi Saksi Iman (Kis 1:8)"
-    ],
-    ibadah: [
-      "Melaksanakan Renungan Harian",
-      "Terlibat dalam Doa Lingkungan",
-      "Terlibat dalam Aksi Sosial Rohani",
-      "Tergabung dalam Komunitas Kristiani"
-    ],
-    akhlak: [
-      "Peduli terhadap Kemiskinan",
-      "Peduli terhadap Penderitaan Sesama",
-      "Peduli terhadap Konflik Internal Gereja",
-      "Membangun Paguyuban Gereja"
-    ]
+    quran: ["Hikmat Tugas Pengudusan (1 Pet 2:9-10)", "Arti Sakramen (Kol 1:26, Rom 16:25)", "Gereja Mewartakan (Mat 28:16-20)", "Menjadi Saksi Iman (Kis 1:8)"],
+    ibadah: ["Melaksanakan Renungan Harian", "Terlibat dalam Doa Lingkungan", "Terlibat dalam Aksi Sosial Rohani", "Tergabung dalam Komunitas Kristiani"],
+    akhlak: ["Peduli terhadap Kemiskinan", "Peduli terhadap Penderitaan Sesama", "Peduli terhadap Konflik Internal Gereja", "Membangun Paguyuban Gereja"]
   },
   '12_Ganjil': {
-    quran: [
-      "Hidup Keluarga (Mat 19:6)",
-      "Hidup Membiara (Mat 19:12)",
-      "Kerja (Kejadian 1:1-2:3)",
-      "Nilai Hidup Bersama"
-    ],
-    ibadah: [
-      "Mengikuti Paguyuban Katolik",
-      "Mengikuti Aksi Panggilan Hidup",
-      "Mengikuti Rekoleksi / Retret",
-      "Aktif dalam Ekaristi"
-    ],
-    akhlak: [
-      "Pembinaan Pertobatan Ekologis",
-      "Membangun Masyarakat Bermartabat",
-      "Melakukan Kegiatan Sosial",
-      "Aktif dalam Kegiatan Gereja"
-    ]
+    quran: ["Hidup Keluarga (Mat 19:6)", "Hidup Membiara (Mat 19:12)", "Kerja (Kejadian 1:1-2:3)", "Nilai Hidup Bersama"],
+    ibadah: ["Mengikuti Paguyuban Katolik", "Mengikuti Aksi Panggilan Hidup", "Mengikuti Rekoleksi / Retret", "Aktif dalam Ekaristi"],
+    akhlak: ["Pembinaan Pertobatan Ekologis", "Membangun Masyarakat Bermartabat", "Melakukan Kegiatan Sosial", "Aktif dalam Kegiatan Gereja"]
   },
   '12_Genap': {
-    quran: [
-      "Keberagaman Bangsa (Yoh 4:1-42)",
-      "Membangun Perdamaian (Mat 5:9, 21-25; Rom 5:8)",
-      "Dialog (Yoh 14:6)",
-      "Tugas Gereja terhadap Dunia (Mar 12:17)"
-    ],
-    ibadah: [
-      "Mengenal Ekumene",
-      "Melakukan Moderasi Beragama",
-      "Melakukan Pendalaman Iman",
-      "Melakukan Doa Bersama"
-    ],
-    akhlak: [
-      "Pembinaan Aksi Puasa Pembangunan",
-      "Melakukan Kegiatan Sosial Rohani",
-      "Rela Berbagi dan Peduli",
-      "Dialog Iman dan Kehidupan"
-    ]
+    quran: ["Keberagaman Bangsa (Yoh 4:1-42)", "Membangun Perdamaian (Mat 5:9, 21-25; Rom 5:8)", "Dialog (Yoh 14:6)", "Tugas Gereja terhadap Dunia (Mar 12:17)"],
+    ibadah: ["Mengenal Ekumene", "Melakukan Moderasi Beragama", "Melakukan Pendalaman Iman", "Melakukan Doa Bersama"],
+    akhlak: ["Pembinaan Aksi Puasa Pembangunan", "Melakukan Kegiatan Sosial Rohani", "Rela Berbagi dan Peduli", "Dialog Iman dan Kehidupan"]
   }
 };
 
@@ -892,6 +1090,8 @@ const GRADE_POINT = { 'A': 4, 'B': 3, 'C': 2, 'D': 1 };
 let currentUser = null;
 let studentsDB = JSON.parse(localStorage.getItem('erapor_prod_students')) || [];
 let reportsDB = JSON.parse(localStorage.getItem('erapor_prod_reports')) || {};
+let customCurriculumDB = JSON.parse(localStorage.getItem('erapor_prod_curriculum')) || {};
+let adminUsersDB = [];
 let attendanceSummaryDB = { totalSessions: {}, studentCounts: {} };
 let publicBintangData = { X: [], XI: [], XII: [] };
 let activeBintangGrade = 'X';
@@ -921,100 +1121,77 @@ function hasAnyScore(rep) {
 
 function getCurriculumFor(agama, rombel, sem) {
   const rel = normalizeReligion(agama);
-  const key = `${getGradeFromRombel(rombel)}_${sem}`;
+  const gradeNum = getGradeFromRombel(rombel);
+  const key = `${gradeNum}_${sem}`;
+  const custom = customCurriculumDB[`${rel}_${key}`];
 
+  let res;
   if (rel === 'Kristen') {
-    return {
-      agama: 'Kristen',
-      twoPages: false,
+    res = {
+      agama: 'Kristen', twoPages: false,
       mapel: 'Pendidikan Agama Kristen dan Budi Pekerti',
       secATitle: 'A. Aspek Penilaian Firman Tuhan',
       secAFormTitle: '1. Aspek Penilaian Firman Tuhan',
       a1Title: 'A.1. Membaca dan Memahami Alkitab',
-      a1PrintHeader: 'Materi',
-      a1Item: 'Membaca dan memahami Alkitab',
-      a1HasLevels: false,
-      bacaanDefault: 'Membaca dan Memahami Alkitab',
-      a2Title: 'A.2. Memahami Bacaan Alkitab',
-      a2PrintHeader: 'Memahami Bacaan Alkitab',
-      a2Prefix: '',
-      secBTitle: 'B. Aspek Penilaian Ibadah Praktis dan Pembiasaan',
-      secBHeader: 'Materi Ibadah Praktis & Doa',
-      secCTitle: 'C. Aspek Penilaian Akhlak dan Nilai Religius',
-      secCFormTitle: '3. Aspek Akhlak & Nilai Religius',
+      a1PrintHeader: 'Materi', a1Item: 'Membaca dan memahami Alkitab',
+      a1HasLevels: false, bacaanDefault: 'Membaca dan Memahami Alkitab',
+      a2Title: 'A.2. Memahami Bacaan Alkitab', a2PrintHeader: 'Memahami Bacaan Alkitab', a2Prefix: '',
+      secBTitle: 'B. Aspek Penilaian Ibadah Praktis dan Pembiasaan', secBHeader: 'Materi Ibadah Praktis & Doa',
+      secCTitle: 'C. Aspek Penilaian Akhlak dan Nilai Religius', secCFormTitle: '3. Aspek Akhlak & Nilai Religius',
       secCHeader: 'Aspek Pembiasaan & Sikap Religius',
       secDTitle: 'D. Catatan Guru Pendidikan Agama Kristen',
-      guruLabel: 'Guru Pendidikan Agama Kristen',
-      shortGuruLabel: 'Guru PAK Kristen',
-      showAbsensiBtn: false,
-      quran: PAKR_BIBLE_READINGS[key] || [],
-      quranGroups: null,
-      ibadah: PAKR_IBADAH,
-      akhlak: PAKR_AKHLAK
+      guruLabel: 'Guru Pendidikan Agama Kristen', shortGuruLabel: 'Guru PAK Kristen', showAbsensiBtn: false,
+      quran: [...(PAKR_BIBLE_READINGS[key] || [])], quranGroups: null,
+      ibadah: [...PAKR_IBADAH], akhlak: [...PAKR_AKHLAK]
     };
-  }
-
-  if (rel === 'Katolik') {
+  } else if (rel === 'Katolik') {
     const pakt = PAKT_CURRICULUM[key] || { quran: [], ibadah: [], akhlak: [] };
-    return {
-      agama: 'Katolik',
-      twoPages: false,
+    res = {
+      agama: 'Katolik', twoPages: false,
       mapel: 'Pendidikan Agama Katolik dan Budi Pekerti',
       secATitle: 'A. Aspek Penilaian Penguasaan Ajaran Gereja',
       secAFormTitle: '1. Aspek Penilaian Penguasaan Ajaran Gereja',
       a1Title: 'A.1. Membaca dan Memahami Alkitab',
-      a1PrintHeader: 'Materi',
-      a1Item: 'Membaca dan memahami Alkitab',
-      a1HasLevels: false,
-      bacaanDefault: 'Membaca dan Memahami Alkitab',
-      a2Title: 'A.2. Memahami Bacaan Alkitab',
-      a2PrintHeader: '2. Memahami Bacaan Alkitab',
-      a2Prefix: '',
-      secBTitle: 'B. Aspek Penilaian Ibadah Praktis dan Pembiasaan',
-      secBHeader: 'Materi Ibadah dan Doa Harian',
-      secCTitle: 'C. Aspek Penilaian Katolisitas',
-      secCFormTitle: '3. Aspek Penilaian Katolisitas',
+      a1PrintHeader: 'Materi', a1Item: 'Membaca dan memahami Alkitab',
+      a1HasLevels: false, bacaanDefault: 'Membaca dan Memahami Alkitab',
+      a2Title: 'A.2. Memahami Bacaan Alkitab', a2PrintHeader: '2. Memahami Bacaan Alkitab', a2Prefix: '',
+      secBTitle: 'B. Aspek Penilaian Ibadah Praktis dan Pembiasaan', secBHeader: 'Materi Ibadah dan Doa Harian',
+      secCTitle: 'C. Aspek Penilaian Katolisitas', secCFormTitle: '3. Aspek Penilaian Katolisitas',
       secCHeader: 'Aspek Pembiasaan & Sikap Religius',
       secDTitle: 'D. Catatan Guru Pendidikan Agama Katolik',
-      guruLabel: 'Guru Pendidikan Agama Katolik',
-      shortGuruLabel: 'Guru PAK Katolik',
-      showAbsensiBtn: false,
-      quran: pakt.quran,
-      quranGroups: null,
-      ibadah: pakt.ibadah,
-      akhlak: pakt.akhlak
+      guruLabel: 'Guru Pendidikan Agama Katolik', shortGuruLabel: 'Guru PAK Katolik', showAbsensiBtn: false,
+      quran: [...pakt.quran], quranGroups: null,
+      ibadah: [...pakt.ibadah], akhlak: [...pakt.akhlak]
+    };
+  } else {
+    const pai = PAI_CURRICULUM[key] || { twoPages: false, quran: [], ibadah: [] };
+    res = {
+      agama: 'Islam', twoPages: Boolean(pai.twoPages),
+      mapel: 'Pendidikan Agama Islam dan Budi Pekerti',
+      secATitle: "A. Aspek Penilaian Al-Qur'an", secAFormTitle: "1. Aspek Penilaian Al-Qur'an",
+      a1Title: "A.1. Kemampuan Membaca Al-Qur'an", a1PrintHeader: "1. Kemampuan Membaca Al-Qur'an",
+      a1Item: "Bacaan Al-Qur'an", a1HasLevels: true, bacaanDefault: "Al-Qur'an",
+      a2Title: 'A.2. Menghafal Surat Pendek', a2PrintHeader: '2. Menghafal Surat Pendek', a2Prefix: 'QS. ',
+      secBTitle: 'B. Aspek Penilaian Ibadah Praktis dan Pembiasaan', secBHeader: 'Materi Ibadah Praktis & Doa Harian',
+      secCTitle: 'C. Aspek Penilaian Akhlak dan Nilai-Nilai Religius', secCFormTitle: '3. Aspek Akhlak & Nilai-Nilai Religius',
+      secCHeader: 'Aspek Pembiasaan & Sikap Religius',
+      secDTitle: 'D. Catatan Guru Pendidikan Agama Islam',
+      guruLabel: 'Guru Pendidikan Agama Islam', shortGuruLabel: 'Guru PAI', showAbsensiBtn: true,
+      quran: [...pai.quran], quranGroups: pai.quranGroups || null,
+      ibadah: [...pai.ibadah], akhlak: [...PAI_AKHLAK]
     };
   }
 
-  const pai = PAI_CURRICULUM[key] || { twoPages: false, quran: [], ibadah: [] };
-  return {
-    agama: 'Islam',
-    twoPages: Boolean(pai.twoPages),
-    mapel: 'Pendidikan Agama Islam dan Budi Pekerti',
-    secATitle: "A. Aspek Penilaian Al-Qur'an",
-    secAFormTitle: "1. Aspek Penilaian Al-Qur'an",
-    a1Title: "A.1. Kemampuan Membaca Al-Qur'an",
-    a1PrintHeader: "1. Kemampuan Membaca Al-Qur'an",
-    a1Item: "Bacaan Al-Qur'an",
-    a1HasLevels: true,
-    bacaanDefault: "Al-Qur'an",
-    a2Title: 'A.2. Menghafal Surat Pendek',
-    a2PrintHeader: '2. Menghafal Surat Pendek',
-    a2Prefix: 'QS. ',
-    secBTitle: 'B. Aspek Penilaian Ibadah Praktis dan Pembiasaan',
-    secBHeader: 'Materi Ibadah Praktis & Doa Harian',
-    secCTitle: 'C. Aspek Penilaian Akhlak dan Nilai-Nilai Religius',
-    secCFormTitle: '3. Aspek Akhlak & Nilai-Nilai Religius',
-    secCHeader: 'Aspek Pembiasaan & Sikap Religius',
-    secDTitle: 'D. Catatan Guru Pendidikan Agama Islam',
-    guruLabel: 'Guru Pendidikan Agama Islam',
-    shortGuruLabel: 'Guru PAI',
-    showAbsensiBtn: true,
-    quran: pai.quran,
-    quranGroups: pai.quranGroups || null,
-    ibadah: pai.ibadah,
-    akhlak: PAI_AKHLAK
-  };
+  if (custom) {
+    if (Array.isArray(custom.quran) && custom.quran.length > 0) {
+      if (JSON.stringify(custom.quran) !== JSON.stringify(res.quran)) res.quranGroups = null;
+      res.quran = [...custom.quran];
+    }
+    if (Array.isArray(custom.ibadah) && custom.ibadah.length > 0) res.ibadah = [...custom.ibadah];
+    if (Array.isArray(custom.akhlak) && custom.akhlak.length > 0) res.akhlak = [...custom.akhlak];
+    if ((res.quran.length + res.ibadah.length + res.akhlak.length) > 15 && !res.quranGroups) res.twoPages = true;
+  }
+  return res;
 }
 
 function getTeacherForStudent(stu, rombel) {
@@ -1068,18 +1245,18 @@ function getBacaanDesc(agama, level, grade) {
 }
 
 function renderQrSignatureSlot(url, isApproved) {
-  if (!isApproved || !url) return `<div class="h-16"></div>`;
+  if (!isApproved || !url) return `<div style="height:60px;"></div>`;
   try {
     if (typeof qrcode === 'function') {
       const qr = qrcode(0, 'M');
       qr.addData(url);
       qr.make();
       const svgTag = qr.createSvgTag({ cellSize: 2, margin: 1, scalable: true });
-      return `<div class="h-16 flex flex-col items-center justify-center my-1"><div class="qr-box p-0.5 bg-white border border-slate-200 rounded">${svgTag}</div></div>`;
+      return `<div style="height:60px; display:flex; align-items:center; justify-content:center; margin:2px auto;"><div class="qr-box p-0.5 bg-white border border-slate-200 rounded">${svgTag}</div></div>`;
     }
   } catch (e) {}
   const fallbackSrc = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&margin=2&data=${encodeURIComponent(url)}`;
-  return `<div class="h-16 flex flex-col items-center justify-center my-1"><img src="${fallbackSrc}" alt="QR Pengesahan" class="w-15 h-15 object-contain mx-auto border border-slate-200 p-0.5 bg-white rounded"></div>`;
+  return `<div style="height:60px; display:flex; align-items:center; justify-content:center; margin:2px auto;"><img src="${fallbackSrc}" alt="QR Pengesahan" style="width:58px;height:58px;object-fit:contain;" class="border border-slate-200 p-0.5 bg-white rounded"></div>`;
 }
 
 // ==================== 1. PORTAL PUBLIK E-RAPOR ====================
@@ -1255,7 +1432,7 @@ async function handleRaporCheck(e) {
   }
 }
 
-// ==================== LOGIN SERVER-SIDE (SHEET USERS) ====================
+// ==================== LOGIN SERVER-SIDE ====================
 function openLoginModal() { document.getElementById('login-modal').classList.remove('hidden'); document.getElementById('login-user').focus(); }
 function closeLoginModal() { document.getElementById('login-modal').classList.add('hidden'); }
 
@@ -1299,6 +1476,32 @@ function logout() {
 }
 
 // ==================== SINKRONISASI 2-ARAH GOOGLE SPREADSHEET ====================
+function applyConfigFromCloud(cfg) {
+  if (!cfg) return;
+  if (cfg.schoolName) document.getElementById('cfg-school-name').value = cfg.schoolName;
+  if (cfg.tahunAjaran) document.getElementById('cfg-tahun-ajaran').value = cfg.tahunAjaran;
+  if (cfg.tanggalRapor) document.getElementById('cfg-tanggal-rapor').value = cfg.tanggalRapor;
+
+  if (cfg.qrKepsek) KEPSEK_DATA.signUrl = cfg.qrKepsek;
+  if (cfg.qrGuruAM) GURU_PAI_REF[0].signUrl = cfg.qrGuruAM;
+  if (cfg.qrGuruSL) GURU_PAI_REF[1].signUrl = cfg.qrGuruSL;
+  if (cfg.qrGuruKM) GURU_PAI_REF[2].signUrl = cfg.qrGuruKM;
+  if (cfg.qrGuruIL) GURU_PAKR_REF.signUrl = cfg.qrGuruIL;
+  if (cfg.qrGuruSU) GURU_PAKT_REF.signUrl = cfg.qrGuruSU;
+
+  populateAdminQrInputs();
+}
+
+function populateAdminQrInputs() {
+  const el = id => document.getElementById(id);
+  if (el('cfg-qr-kepsek')) el('cfg-qr-kepsek').value = KEPSEK_DATA.signUrl || '';
+  if (el('cfg-qr-am')) el('cfg-qr-am').value = GURU_PAI_REF[0].signUrl || '';
+  if (el('cfg-qr-sl')) el('cfg-qr-sl').value = GURU_PAI_REF[1].signUrl || '';
+  if (el('cfg-qr-km')) el('cfg-qr-km').value = GURU_PAI_REF[2].signUrl || '';
+  if (el('cfg-qr-il')) el('cfg-qr-il').value = GURU_PAKR_REF.signUrl || '';
+  if (el('cfg-qr-su')) el('cfg-qr-su').value = GURU_PAKT_REF.signUrl || '';
+}
+
 async function syncFromGoogleSheet(showAlert = false) {
   const badge = document.getElementById('sync-status-badge');
   const btn = document.getElementById('btn-sync-sheet');
@@ -1312,15 +1515,15 @@ async function syncFromGoogleSheet(showAlert = false) {
       studentsDB = data.students || [];
       reportsDB = Object.assign({}, reportsDB, data.reports || {});
       if (data.attendanceSummary) attendanceSummaryDB = data.attendanceSummary;
+      if (data.customCurriculum) {
+        customCurriculumDB = data.customCurriculum;
+        localStorage.setItem('erapor_prod_curriculum', JSON.stringify(customCurriculumDB));
+      }
 
       localStorage.setItem('erapor_prod_students', JSON.stringify(studentsDB));
       localStorage.setItem('erapor_prod_reports', JSON.stringify(reportsDB));
 
-      if (data.config) {
-        if (data.config.schoolName) document.getElementById('cfg-school-name').value = data.config.schoolName;
-        if (data.config.tahunAjaran) document.getElementById('cfg-tahun-ajaran').value = data.config.tahunAjaran;
-        if (data.config.tanggalRapor) document.getElementById('cfg-tanggal-rapor').value = data.config.tanggalRapor;
-      }
+      applyConfigFromCloud(data.config);
 
       const role = currentUser ? String(currentUser.role || '').toUpperCase().replace(/\s+/g, '_') : '';
       if (role === 'WALI_KELAS') {
@@ -1331,6 +1534,7 @@ async function syncFromGoogleSheet(showAlert = false) {
         onRombelChange();
         renderRekapProgres();
         if (role === 'KEPSEK' || role === 'ADMIN') renderKepsekDashboard();
+        if (role === 'ADMIN') renderAdminStudentsTable();
       }
       if (badge) badge.innerHTML = `<i class="fa-solid fa-cloud-check mr-1"></i>Tersinkron (${studentsDB.length} murid)`;
       if (showAlert) alert(`Berhasil memuat ${studentsDB.length} murid & data rapor terbaru dari Google Spreadsheet!`);
@@ -1411,6 +1615,7 @@ function initWorkspaceForUser() {
     populateRombelDropdown(true);
     populateRekapFilters();
     document.getElementById('kepsek-filter-rombel').innerHTML = '<option value="ALL">Semua Kelas</option>' + ALL_ROMBELS.map(r => `<option value="${r}">Kelas ${r}</option>`).join('');
+    if (role === 'ADMIN') initAdminPanelStaticOptions();
     if (role === 'KEPSEK') switchTab('kepsek');
     else switchTab('input');
     onRombelChange();
@@ -1432,6 +1637,350 @@ function switchTab(tab) {
   if (tab === 'rekap') renderRekapProgres();
   if (tab === 'kepsek') renderKepsekDashboard();
   if (tab === 'walikelas') renderWaliKelasDashboard();
+  if (tab === 'admin') {
+    populateAdminQrInputs();
+    renderAdminStudentsTable();
+    loadAdminCurriculumEditor();
+  }
+}
+
+// ==================== PANEL ADMIN TERPUSAT (4 SUB-TAB) ====================
+function initAdminPanelStaticOptions() {
+  const romOpts = ALL_ROMBELS.map(r => `<option value="${r}">${r}</option>`).join('');
+  document.getElementById('adm-stu-rombel').innerHTML = romOpts;
+  document.getElementById('adm-stu-filter-rombel').innerHTML = '<option value="ALL">Semua Kelas</option>' + romOpts;
+  populateAdminQrInputs();
+}
+
+function switchAdminSubTab(sub) {
+  ['config', 'students', 'users', 'curriculum'].forEach(s => {
+    document.getElementById(`adm-panel-${s}`).classList.toggle('hidden', s !== sub);
+    const btn = document.getElementById(`adm-subbtn-${s}`);
+    btn.className = (s === sub)
+      ? 'px-3 py-2 rounded-lg text-xs font-extrabold bg-emerald-800 text-white shadow-sm transition'
+      : 'px-3 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+  });
+  if (sub === 'students') renderAdminStudentsTable();
+  if (sub === 'users') loadAdminUsers();
+  if (sub === 'curriculum') loadAdminCurriculumEditor();
+}
+
+// --- Admin Sub-Tab 1: Identitas & QR ---
+async function saveSchoolConfigToCloud() {
+  const btn = document.getElementById('btn-save-cfg');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Menyimpan...';
+
+  const schoolName = document.getElementById('cfg-school-name').value.trim();
+  const tahunAjaran = document.getElementById('cfg-tahun-ajaran').value.trim();
+  const tanggalRapor = document.getElementById('cfg-tanggal-rapor').value.trim();
+  const extra = {
+    qrKepsek: document.getElementById('cfg-qr-kepsek').value.trim(),
+    qrGuruAM: document.getElementById('cfg-qr-am').value.trim(),
+    qrGuruSL: document.getElementById('cfg-qr-sl').value.trim(),
+    qrGuruKM: document.getElementById('cfg-qr-km').value.trim(),
+    qrGuruIL: document.getElementById('cfg-qr-il').value.trim(),
+    qrGuruSU: document.getElementById('cfg-qr-su').value.trim()
+  };
+
+  applyConfigFromCloud(Object.assign({ schoolName, tahunAjaran, tanggalRapor }, extra));
+  renderRaporPreviewSafe();
+
+  try {
+    const res = await postToGoogleSheet({ action: 'SAVE_CONFIG', schoolName, tahunAjaran, tanggalRapor, extra });
+    if (res.status === 'ok') alert('Pengaturan sekolah, tanggal rapor, dan link QR berhasil disimpan ke Google Sheet!');
+    else alert('Gagal menyimpan pengaturan: ' + res.message);
+  } catch (e) {
+    alert('Gagal terhubung ke Google Sheet.');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-1"></i> Simpan Semua Pengaturan';
+  }
+}
+
+// --- Admin Sub-Tab 2: Kelola Murid ---
+function renderAdminStudentsTable() {
+  const q = (document.getElementById('adm-stu-search').value || '').trim().toLowerCase();
+  const rFilter = document.getElementById('adm-stu-filter-rombel').value || 'ALL';
+  const aFilter = document.getElementById('adm-stu-filter-agama').value || 'ALL';
+
+  const list = studentsDB.filter(s => {
+    if (rFilter !== 'ALL' && String(s.rombel).toUpperCase() !== rFilter) return false;
+    if (aFilter !== 'ALL' && normalizeReligion(s.agama) !== aFilter) return false;
+    if (q && !String(s.nis).toLowerCase().includes(q) && !String(s.name).toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a, b) => ALL_ROMBELS.indexOf(a.rombel) - ALL_ROMBELS.indexOf(b.rombel) || a.name.localeCompare(b.name));
+
+  document.getElementById('adm-stu-count-info').textContent = `Menampilkan ${list.length} dari ${studentsDB.length} murid`;
+  const tbody = document.getElementById('adm-stu-tbody');
+  if (list.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400">Tidak ada data murid yang cocok.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = list.map((s, idx) => `
+    <tr class="border-b hover:bg-slate-50">
+      <td class="p-2 border text-center">${idx + 1}</td>
+      <td class="p-2 border font-mono">${s.nis}</td>
+      <td class="p-2 border font-bold text-slate-800">${s.name}</td>
+      <td class="p-2 border text-center font-bold">${s.rombel}</td>
+      <td class="p-2 border text-center">${normalizeReligion(s.agama)}</td>
+      <td class="p-2 border text-center space-x-1">
+        <button onclick="adminEditStudent('${s.nis}')" class="px-2 py-1 rounded bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-[10px]">Edit</button>
+        <button onclick="adminDeleteStudent('${s.nis}','${s.name.replace(/'/g,"\\'")}')" class="px-2 py-1 rounded bg-rose-600 hover:bg-rose-700 text-white font-bold text-[10px]">Hapus</button>
+      </td>
+    </tr>`).join('');
+}
+
+function adminEditStudent(nis) {
+  const s = studentsDB.find(x => String(x.nis) === String(nis));
+  if (!s) return;
+  document.getElementById('adm-stu-oldnis').value = s.nis;
+  document.getElementById('adm-stu-nis').value = s.nis;
+  document.getElementById('adm-stu-name').value = s.name;
+  document.getElementById('adm-stu-rombel').value = s.rombel;
+  document.getElementById('adm-stu-agama').value = normalizeReligion(s.agama);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function adminResetStudentForm() {
+  document.getElementById('adm-stu-oldnis').value = '';
+  document.getElementById('adm-stu-nis').value = '';
+  document.getElementById('adm-stu-name').value = '';
+}
+
+async function adminSaveSingleStudent() {
+  const oldNis = document.getElementById('adm-stu-oldnis').value.trim();
+  const nis = document.getElementById('adm-stu-nis').value.trim();
+  const name = document.getElementById('adm-stu-name').value.trim();
+  const rombel = document.getElementById('adm-stu-rombel').value;
+  const agama = document.getElementById('adm-stu-agama').value;
+  if (!nis || !name) return alert('NIS dan Nama Murid wajib diisi.');
+
+  try {
+    if (oldNis) {
+      const res = await postToGoogleSheet({ action: 'UPDATE_STUDENT', oldNis, nis, name, rombel, agama });
+      if (res.status !== 'ok') return alert('Gagal update murid: ' + res.message);
+      const idx = studentsDB.findIndex(x => String(x.nis) === oldNis);
+      if (idx !== -1) studentsDB[idx] = { nis, name, rombel, agama };
+    } else {
+      const res = await postToGoogleSheet({ action: 'SAVE_STUDENTS', students: [{ nis, name, rombel, agama }] });
+      if (res.status !== 'ok') return alert('Gagal menambah murid: ' + res.message);
+      const idx = studentsDB.findIndex(x => String(x.nis) === nis);
+      if (idx !== -1) studentsDB[idx] = { nis, name, rombel, agama };
+      else studentsDB.push({ nis, name, rombel, agama });
+    }
+    localStorage.setItem('erapor_prod_students', JSON.stringify(studentsDB));
+    adminResetStudentForm();
+    renderAdminStudentsTable();
+    populateRombelDropdown(false);
+    alert('Data murid berhasil disimpan ke Google Spreadsheet!');
+  } catch (e) {
+    alert('Gagal terhubung ke server.');
+  }
+}
+
+async function adminDeleteStudent(nis, name) {
+  if (!confirm(`Hapus murid "${name}" (NIS: ${nis}) dari Master_Siswa?`)) return;
+  try {
+    const res = await postToGoogleSheet({ action: 'DELETE_STUDENT', nis });
+    if (res.status === 'ok') {
+      studentsDB = studentsDB.filter(x => String(x.nis) !== String(nis));
+      localStorage.setItem('erapor_prod_students', JSON.stringify(studentsDB));
+      renderAdminStudentsTable();
+      populateRombelDropdown(false);
+    } else alert('Gagal menghapus: ' + res.message);
+  } catch (e) { alert('Gagal terhubung ke server.'); }
+}
+
+async function adminBulkImportStudents() {
+  const raw = document.getElementById('adm-stu-bulk').value.trim();
+  if (!raw) return alert('Tempelkan data murid terlebih dahulu.');
+  const batch = [];
+  raw.split('\n').forEach(line => {
+    const parts = line.split(/\t|,|;/).map(p => p.trim()).filter(Boolean);
+    if (parts.length >= 3) {
+      batch.push({
+        nis: parts[0],
+        name: parts[1],
+        rombel: parts[2].toUpperCase(),
+        agama: normalizeReligion(parts[3] || 'Islam')
+      });
+    }
+  });
+  if (batch.length === 0) return alert('Format tidak terbaca. Pastikan minimal ada 3 kolom: NIS, Nama, Rombel.');
+  try {
+    const res = await postToGoogleSheet({ action: 'SAVE_STUDENTS', students: batch });
+    if (res.status === 'ok') {
+      batch.forEach(s => {
+        const idx = studentsDB.findIndex(x => String(x.nis) === String(s.nis));
+        if (idx !== -1) studentsDB[idx] = s;
+        else studentsDB.push(s);
+      });
+      localStorage.setItem('erapor_prod_students', JSON.stringify(studentsDB));
+      document.getElementById('adm-stu-bulk').value = '';
+      renderAdminStudentsTable();
+      populateRombelDropdown(false);
+      alert(`Berhasil import massal! Ditambahkan: ${res.added || 0}, Diperbarui: ${res.updated || 0} murid.`);
+    } else alert('Gagal import: ' + res.message);
+  } catch (e) { alert('Gagal terhubung ke server.'); }
+}
+
+// --- Admin Sub-Tab 3: Kelola Akun & Wali Kelas ---
+async function loadAdminUsers() {
+  const tbody = document.getElementById('adm-usr-tbody');
+  tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400">Mengambil daftar akun dari Google Sheet...</td></tr>';
+  try {
+    const res = await postToGoogleSheet({ action: 'ADMIN_GET_USERS' });
+    if (res.status === 'ok') {
+      adminUsersDB = res.users || [];
+      renderAdminUsersTable();
+    } else {
+      tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-rose-500">Gagal memuat: ${res.message}</td></tr>`;
+    }
+  } catch (e) {
+    tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-rose-500">Gagal terhubung ke server.</td></tr>';
+  }
+}
+
+function renderAdminUsersTable() {
+  const tbody = document.getElementById('adm-usr-tbody');
+  if (adminUsersDB.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada data akun.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = adminUsersDB.map(u => `
+    <tr class="border-b hover:bg-slate-50">
+      <td class="p-2 border font-mono font-bold">${u.username}</td>
+      <td class="p-2 border font-mono text-slate-500">${u.password}</td>
+      <td class="p-2 border"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold text-[10px]">${u.role}</span></td>
+      <td class="p-2 border font-bold">${u.name}<div class="text-[10px] font-normal text-slate-500">NIP. ${u.nip || '-'}</div></td>
+      <td class="p-2 border font-mono text-[11px]">${u.classes || '-'}</td>
+      <td class="p-2 border text-center space-x-1">
+        <button onclick="adminEditUser('${u.username}')" class="px-2 py-1 rounded bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-[10px]">Edit</button>
+        ${u.username.toUpperCase() === 'ADMIN' ? '' : `<button onclick="adminDeleteUser('${u.username}')" class="px-2 py-1 rounded bg-rose-600 hover:bg-rose-700 text-white font-bold text-[10px]">Hapus</button>`}
+      </td>
+    </tr>`).join('');
+}
+
+function adminEditUser(username) {
+  const u = adminUsersDB.find(x => x.username === username);
+  if (!u) return;
+  document.getElementById('adm-usr-username').value = u.username;
+  document.getElementById('adm-usr-password').value = u.password;
+  document.getElementById('adm-usr-role').value = u.role;
+  document.getElementById('adm-usr-classes').value = u.classes;
+  document.getElementById('adm-usr-name').value = u.name;
+  document.getElementById('adm-usr-nip').value = u.nip;
+}
+
+function adminResetUserForm() {
+  ['adm-usr-username','adm-usr-password','adm-usr-classes','adm-usr-name','adm-usr-nip'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('adm-usr-role').value = 'WALI_KELAS';
+}
+
+async function adminSaveSingleUser() {
+  const username = document.getElementById('adm-usr-username').value.trim();
+  const password = document.getElementById('adm-usr-password').value.trim();
+  const role = document.getElementById('adm-usr-role').value;
+  const classes = document.getElementById('adm-usr-classes').value.trim().toUpperCase();
+  const name = document.getElementById('adm-usr-name').value.trim();
+  const nip = document.getElementById('adm-usr-nip').value.trim() || '-';
+  if (!username || !password || !name) return alert('Username, Password, dan Nama Lengkap wajib diisi.');
+
+  try {
+    const res = await postToGoogleSheet({ action: 'SAVE_USERS_BATCH', users: [{ username, password, role, name, nip, classes, fileTtd: '-' }] });
+    if (res.status === 'ok') {
+      adminResetUserForm();
+      await loadAdminUsers();
+      alert('Akun berhasil disimpan ke Sheet Users!');
+    } else alert('Gagal menyimpan akun: ' + res.message);
+  } catch (e) { alert('Gagal terhubung ke server.'); }
+}
+
+async function adminBulkImportUsers() {
+  const raw = document.getElementById('adm-usr-bulk').value.trim();
+  if (!raw) return alert('Tempelkan daftar akun terlebih dahulu.');
+  const users = [];
+  raw.split('\n').forEach(line => {
+    const parts = line.split(/\t|,|;/).map(p => p.trim());
+    if (parts.length >= 4 && parts[0]) {
+      users.push({
+        username: parts[0],
+        password: parts[1] || parts[0],
+        role: (parts[2] || 'WALI_KELAS').toUpperCase(),
+        name: parts[3],
+        nip: parts[4] || '-',
+        classes: (parts[5] || '').toUpperCase(),
+        fileTtd: '-'
+      });
+    }
+  });
+  if (users.length === 0) return alert('Format tidak terbaca. Minimal: Username, Password, Role, Nama Lengkap.');
+  try {
+    const res = await postToGoogleSheet({ action: 'SAVE_USERS_BATCH', users });
+    if (res.status === 'ok') {
+      document.getElementById('adm-usr-bulk').value = '';
+      await loadAdminUsers();
+      alert(`Berhasil import akun! Ditambahkan: ${res.inserted}, Diperbarui: ${res.updated}.`);
+    } else alert('Gagal import akun: ' + res.message);
+  } catch (e) { alert('Gagal terhubung ke server.'); }
+}
+
+async function adminDeleteUser(username) {
+  if (!confirm(`Hapus akun "${username}" secara permanen dari Sheet Users?`)) return;
+  try {
+    const res = await postToGoogleSheet({ action: 'DELETE_USER', username });
+    if (res.status === 'ok') await loadAdminUsers();
+    else alert('Gagal menghapus: ' + res.message);
+  } catch (e) { alert('Gagal terhubung ke server.'); }
+}
+
+// --- Admin Sub-Tab 4: Kelola Materi Dinamis ---
+function loadAdminCurriculumEditor() {
+  const agama = document.getElementById('adm-cur-agama').value;
+  const grade = document.getElementById('adm-cur-grade').value;
+  const sem = document.getElementById('adm-cur-sem').value;
+  const dummyRombel = grade === '12' ? 'XII-1' : (grade === '11' ? 'XI-1' : 'X-1');
+  const curr = getCurriculumFor(agama, dummyRombel, sem);
+
+  document.getElementById('adm-cur-quran').value = (curr.quran || []).join('\n');
+  document.getElementById('adm-cur-ibadah').value = (curr.ibadah || []).join('\n');
+  document.getElementById('adm-cur-akhlak').value = (curr.akhlak || []).join('\n');
+}
+
+async function saveAdminCurriculum() {
+  const agama = document.getElementById('adm-cur-agama').value;
+  const tingkat = document.getElementById('adm-cur-grade').value;
+  const semester = document.getElementById('adm-cur-sem').value;
+  const parseLines = id => document.getElementById(id).value.split('\n').map(x => x.trim()).filter(Boolean);
+
+  const quran = parseLines('adm-cur-quran');
+  const ibadah = parseLines('adm-cur-ibadah');
+  const akhlak = parseLines('adm-cur-akhlak');
+  if (quran.length === 0 || ibadah.length === 0 || akhlak.length === 0) {
+    return alert('Masing-masing aspek (A, B, C) minimal harus berisi 1 materi.');
+  }
+
+  const btn = document.getElementById('btn-save-cur');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Menyimpan...';
+
+  try {
+    const res = await postToGoogleSheet({ action: 'SAVE_CURRICULUM', agama, tingkat, semester, quran, ibadah, akhlak });
+    if (res.status === 'ok') {
+      const id = `${agama}_${tingkat}_${semester}`;
+      customCurriculumDB[id] = { agama, tingkat, semester, quran, ibadah, akhlak };
+      localStorage.setItem('erapor_prod_curriculum', JSON.stringify(customCurriculumDB));
+      if (document.getElementById('select-student').value) renderAssessmentForm();
+      alert(`Materi ${agama} Kelas ${tingkat} Semester ${semester} berhasil disimpan ke Google Spreadsheet!`);
+    } else alert('Gagal menyimpan materi: ' + res.message);
+  } catch (e) {
+    alert('Gagal terhubung ke server.');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up mr-1"></i> Simpan Materi';
+  }
 }
 
 // ==================== TAB REKAP PROGRES + WA + PDF ====================
@@ -1454,7 +2003,7 @@ function populateRekapFilters() {
 }
 
 function getRekapScopedData() {
-  if (!currentUser) return { baseList: [], filteredList: [], rombel: 'ALL', sem: 'Ganjil', agama: 'ALL', status: 'ALL' };
+  if (!currentUser) return { baseList: [], enriched: [], filteredList: [], rombel: 'ALL', sem: 'Ganjil', agama: 'ALL', status: 'ALL' };
   const role = String(currentUser.role || '').toUpperCase().replace(/\s+/g, '_');
   const allowedRombels = currentUser.classes === 'ALL' ? ALL_ROMBELS : (currentUser.classes || []);
   const rombel = document.getElementById('rekap-filter-rombel').value || 'ALL';
@@ -1462,7 +2011,6 @@ function getRekapScopedData() {
   const agamaFilter = document.getElementById('rekap-filter-agama').value || 'ALL';
   const statusFilter = document.getElementById('rekap-filter-status').value || 'ALL';
 
-  // 1. Batasi sesuai role & agama
   let baseList = studentsDB.filter(s => {
     const r = String(s.rombel || '').toUpperCase();
     if (!allowedRombels.includes(r)) return false;
@@ -1474,10 +2022,8 @@ function getRekapScopedData() {
     return true;
   });
 
-  // 2. Filter kelas untuk tampilan utama
   const classScoped = rombel === 'ALL' ? baseList : baseList.filter(s => String(s.rombel).toUpperCase() === rombel.toUpperCase());
 
-  // 3. Petakan status tiap murid
   const enriched = classScoped.map(s => {
     const rep = reportsDB[`${s.nis}_${s.rombel}_${sem}`];
     const assessed = hasAnyScore(rep);
@@ -1488,7 +2034,6 @@ function getRekapScopedData() {
     return { ...s, agamaNorm: normalizeReligion(s.agama), assessed, approvedGuru, approvedKepsek, fullApproved, teacher };
   }).sort((a, b) => ALL_ROMBELS.indexOf(a.rombel) - ALL_ROMBELS.indexOf(b.rombel) || a.name.localeCompare(b.name));
 
-  // 4. Filter status
   const filteredList = enriched.filter(item => {
     if (statusFilter === 'BELUM') return !item.assessed;
     if (statusFilter === 'SUDAH') return item.assessed;
@@ -1514,7 +2059,6 @@ function renderRekapProgres() {
   document.getElementById('rekap-stat-belum').textContent = belum;
   document.getElementById('rekap-stat-sah').textContent = sah;
 
-  // Ringkasan cepat per kelas (berdasarkan baseList agar selalu bisa klik pindah kelas)
   const classSummaryBox = document.getElementById('rekap-class-summary');
   const rombelMap = {};
   baseList.forEach(s => {
@@ -1539,7 +2083,6 @@ function renderRekapProgres() {
       </button>`;
   }).join('');
 
-  // Render tabel
   const tbody = document.getElementById('rekap-table-body');
   if (filteredList.length === 0) {
     tbody.innerHTML = '<tr><td colspan="8" class="p-8 text-center text-slate-400">Tidak ada data murid untuk filter yang dipilih.</td></tr>';
@@ -1735,22 +2278,26 @@ function printRekapPDF() {
         <tbody>${rowsHtml}</tbody>
       </table>
 
-      <div class="flex justify-end text-xs mt-4" style="page-break-inside: avoid;">
-        <div class="text-center w-64">
-          <div>${tanggalRapor}</div>
-          <div>Pelapor / Guru Pengampu,</div>
-          <div class="h-14"></div>
-          <div class="font-bold underline">${currentUser ? currentUser.name : '-'}</div>
-          <div>NIP. ${(currentUser && currentUser.nip) ? currentUser.nip : '-'}</div>
-        </div>
-      </div>
+      <table class="sig-table text-xs">
+        <tr>
+          <td></td>
+          <td></td>
+          <td>
+            <div>${tanggalRapor}</div>
+            <div>Pelapor / Guru Pengampu,</div>
+            <div style="height:56px;"></div>
+            <div class="font-bold underline">${currentUser ? currentUser.name : '-'}</div>
+            <div>NIP. ${(currentUser && currentUser.nip) ? currentUser.nip : '-'}</div>
+          </td>
+        </tr>
+      </table>
     </div>`;
 
   document.getElementById('print-area').innerHTML = html;
   window.print();
 }
 
-// ==================== DASHBOARD WALI KELAS (TERKUNCI SAMPAI SAH LENGKAP) ====================
+// ==================== DASHBOARD WALI KELAS ====================
 function renderWaliKelasDashboard() {
   const rombel = document.getElementById('wk-select-rombel').value;
   const sem = document.getElementById('wk-select-semester').value;
@@ -1831,7 +2378,7 @@ function printWaliKelasBulk() {
   window.print();
 }
 
-// ==================== PENILAIAN (DEFAULT KOSONG & MULTI-AGAMA) ====================
+// ==================== PENILAIAN ====================
 function getOrInitReport(nis, rombel, sem) {
   const key = `${nis}_${rombel}_${sem}`;
   const stu = studentsDB.find(s => String(s.nis) === String(nis));
@@ -1908,15 +2455,11 @@ function updateTeacherBannerForSelection() {
   const rombel = document.getElementById('select-rombel').value;
   const stu = getSelectedStudent();
   let teacher;
-  if (stu) {
-    teacher = getTeacherForStudent(stu, rombel);
-  } else if (currentUser && currentUser.role === 'GURU_PAKR') {
-    teacher = GURU_PAKR_REF;
-  } else if (currentUser && currentUser.role === 'GURU_PAKT') {
-    teacher = GURU_PAKT_REF;
-  } else {
-    teacher = getTeacherForStudent({ agama: 'Islam' }, rombel);
-  }
+  if (stu) teacher = getTeacherForStudent(stu, rombel);
+  else if (currentUser && currentUser.role === 'GURU_PAKR') teacher = GURU_PAKR_REF;
+  else if (currentUser && currentUser.role === 'GURU_PAKT') teacher = GURU_PAKT_REF;
+  else teacher = getTeacherForStudent({ agama: 'Islam' }, rombel);
+
   document.getElementById('info-rombel-name').textContent = rombel || '-';
   document.getElementById('info-rombel-teacher').textContent = `${teacher.name} (NIP. ${teacher.nip})`;
 }
@@ -1969,11 +2512,8 @@ function renderAssessmentForm() {
   document.getElementById('bacaan-level-wrap').classList.toggle('hidden', !curr.a1HasLevels);
   const fixedLbl = document.getElementById('bacaan-fixed-label');
   fixedLbl.classList.toggle('hidden', curr.a1HasLevels);
-  if (curr.a1HasLevels) {
-    document.getElementById('select-bacaan-level').value = rep.quran.__bacaan_level || "Al-Qur'an";
-  } else {
-    fixedLbl.textContent = curr.a1Item;
-  }
+  if (curr.a1HasLevels) document.getElementById('select-bacaan-level').value = rep.quran.__bacaan_level || "Al-Qur'an";
+  else fixedLbl.textContent = curr.a1Item;
 
   document.getElementById('absensi-pull-buttons').classList.toggle('hidden', !curr.showAbsensiBtn);
 
@@ -2019,7 +2559,7 @@ function bulkSetIbadah(g) { getActiveCurriculum().ibadah.forEach(i => ensureRepo
 function bulkSetAkhlak(g) { getActiveCurriculum().akhlak.forEach(a => ensureReportData().akhlak[a] = g); saveCurrentReport(false); renderAssessmentForm(); }
 function updateCatatan(v) { ensureReportData().catatan = v; saveCurrentReport(false); renderRaporPreview(); }
 
-// ==================== TARIK ABSENSI SHOLAT (KHUSUS PAI) ====================
+// ==================== TARIK ABSENSI SHOLAT ====================
 function pctToGrade(pct) { if (pct >= 90) return 'A'; if (pct >= 75) return 'B'; if (pct >= 60) return 'C'; return 'D'; }
 
 function applyAttendanceForStudent(nis, rombel, sem) {
@@ -2066,7 +2606,7 @@ function applyAttendanceToWholeClass() {
   alert(`Berhasil menarik nilai absensi sholat untuk ${totalUpdated} murid di Kelas ${rombel}.`);
 }
 
-// ==================== SMART GENERATOR CATATAN (MULTI-AGAMA) ====================
+// ==================== SMART GENERATOR CATATAN ====================
 function generateAutoNote() {
   const stu = getSelectedStudent();
   const nama = stu ? stu.name : 'Ananda';
@@ -2190,7 +2730,7 @@ async function approveGuruAllClass() {
   } catch (e) { badge.innerHTML = '<i class="fa-solid fa-floppy-disk mr-1"></i>Disahkan Lokal (Offline)'; }
 }
 
-// ==================== RENDER CETAK RAPOR A4 (MULTI-AGAMA) ====================
+// ==================== RENDER CETAK RAPOR A4 (BLOK PENGESAHAN FIXED ANTI-TUMPUK) ====================
 function evaluateSurahGroup(surahs, quranScores) {
   let total = 0, gradedCount = 0, needsReview = [];
   surahs.forEach(s => {
@@ -2212,16 +2752,22 @@ function buildWatermarkHtml(stu, schoolName) {
 function buildPage1HeaderHtml(stu, rombel, sem, schoolName, tahunAjaran, mapel) {
   return `
     <div class="mb-1.5">
-      <img src="kop.png" alt="Kop Sekolah" class="w-full h-auto max-h-[115px] object-contain mx-auto" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <img src="kop.png" alt="Kop Sekolah" class="w-full h-auto max-h-[110px] object-contain mx-auto" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
       <div style="display:none;" class="text-center py-2"><div class="text-base font-extrabold uppercase text-slate-900">${schoolName}</div><div class="text-[8.5pt] text-slate-700">Jl. Raya Kebonsari 02 Yosowilangun - Lumajang - Jawa Timur 67382</div></div>
     </div>
     <div class="border-b-2 border-slate-900 mb-2"></div>
     <div class="text-center text-xs font-extrabold uppercase tracking-wider text-slate-900">LAPORAN CAPAIAN KOMPETENSI KEAGAMAAN MURID</div>
-    <div class="text-center text-[9.5pt] font-bold text-slate-700 mb-2.5">${mapel}</div>
-    <div class="grid grid-cols-2 gap-2 text-xs mb-2.5">
-      <div><div><span class="inline-block w-28 font-semibold">Nama Murid</span>: <strong>${stu.name}</strong></div><div><span class="inline-block w-28 font-semibold">NIS</span>: ${stu.nis}</div></div>
-      <div><div><span class="inline-block w-32 font-semibold">Kelas / Semester</span>: <strong>${rombel} / ${sem}</strong></div><div><span class="inline-block w-32 font-semibold">Tahun Pelajaran</span>: ${tahunAjaran}</div></div>
-    </div>`;
+    <div class="text-center text-[9.5pt] font-bold text-slate-700 mb-2">${mapel}</div>
+    <table style="width:100%; border-collapse:collapse; margin-bottom:8px;" class="text-xs">
+      <tr>
+        <td style="width:50%; padding:1px 0; border:none;"><span class="inline-block w-28 font-semibold">Nama Murid</span>: <strong>${stu.name}</strong></td>
+        <td style="width:50%; padding:1px 0; border:none;"><span class="inline-block w-32 font-semibold">Kelas / Semester</span>: <strong>${rombel} / ${sem}</strong></td>
+      </tr>
+      <tr>
+        <td style="width:50%; padding:1px 0; border:none;"><span class="inline-block w-28 font-semibold">NIS</span>: ${stu.nis}</td>
+        <td style="width:50%; padding:1px 0; border:none;"><span class="inline-block w-32 font-semibold">Tahun Pelajaran</span>: ${tahunAjaran}</td>
+      </tr>
+    </table>`;
 }
 
 function buildPage2ThinIdentityHtml(stu, rombel, sem) {
@@ -2229,16 +2775,37 @@ function buildPage2ThinIdentityHtml(stu, rombel, sem) {
 }
 
 function buildSectionDAndSignaturesHtml(rep, teacher, curr, tanggalRapor, includeLegend = false) {
-  const legendHtml = includeLegend ? `<div class="mt-3 mb-4 p-2.5 border border-slate-300 rounded bg-slate-50/70 text-[8.5pt]"><div class="font-bold uppercase text-slate-700 mb-1">Keterangan Predikat Penilaian:</div><div class="grid grid-cols-2 gap-x-4 gap-y-0.5 text-slate-700"><div><strong>A</strong> : Sangat Baik / Sangat Lancar</div><div><strong>C</strong> : Cukup / Perlu Bimbingan</div><div><strong>B</strong> : Baik / Lancar</div><div><strong>D</strong> : Kurang / Belum Tuntas</div></div></div>` : '';
+  const legendHtml = includeLegend ? `<div class="mt-3 mb-3 p-2.5 border border-slate-300 rounded bg-slate-50/70 text-[8.5pt]"><div class="font-bold uppercase text-slate-700 mb-1">Keterangan Predikat Penilaian:</div><div class="grid grid-cols-2 gap-x-4 gap-y-0.5 text-slate-700"><div><strong>A</strong> : Sangat Baik / Sangat Lancar</div><div><strong>C</strong> : Cukup / Perlu Bimbingan</div><div><strong>B</strong> : Baik / Lancar</div><div><strong>D</strong> : Kurang / Belum Tuntas</div></div></div>` : '';
   const nipText = (teacher.nip && teacher.nip !== '-') ? `NIP. ${teacher.nip}` : 'NIP. -';
   return `
-    <div class="font-bold text-xs uppercase mb-1">${curr.secDTitle}</div>
-    <div class="border border-slate-800 p-2.5 text-xs italic mb-3 leading-relaxed min-h-[54px]">"${rep.catatan || '-'}"</div>
-    ${legendHtml}
-    <div class="grid grid-cols-3 text-xs mt-3 pt-1">
-      <div class="text-center"><div>Mengetahui,</div><div>Orang Tua / Wali Murid</div><div class="h-16"></div><div class="font-bold underline">( ........................................ )</div></div>
-      <div class="text-center"><div>Mengesahkan,</div><div>Kepala Sekolah</div>${renderQrSignatureSlot(KEPSEK_DATA.signUrl, rep.approvedKepsek)}<div class="font-bold underline">${KEPSEK_DATA.name}</div><div>NIP. ${KEPSEK_DATA.nip}</div></div>
-      <div class="text-center"><div>${tanggalRapor}</div><div>${curr.guruLabel}</div>${renderQrSignatureSlot(teacher.signUrl, rep.approvedGuru)}<div class="font-bold underline">${teacher.name}</div><div>${nipText}</div></div>
+    <div style="page-break-inside:avoid; break-inside:avoid;">
+      <div class="font-bold text-xs uppercase mb-1">${curr.secDTitle}</div>
+      <div class="border border-slate-800 p-2 text-xs italic mb-2.5 leading-snug min-h-[46px]">"${rep.catatan || '-'}"</div>
+      ${legendHtml}
+      <table class="sig-table text-xs">
+        <tr>
+          <td>
+            <div>Mengetahui,</div>
+            <div>Orang Tua / Wali Murid</div>
+            <div style="height:60px;"></div>
+            <div class="font-bold underline">( .......................... )</div>
+          </td>
+          <td>
+            <div>Mengesahkan,</div>
+            <div>Kepala Sekolah</div>
+            ${renderQrSignatureSlot(KEPSEK_DATA.signUrl, rep.approvedKepsek)}
+            <div class="font-bold underline">${KEPSEK_DATA.name}</div>
+            <div>NIP. ${KEPSEK_DATA.nip}</div>
+          </td>
+          <td>
+            <div>${tanggalRapor}</div>
+            <div>${curr.guruLabel}</div>
+            ${renderQrSignatureSlot(teacher.signUrl, rep.approvedGuru)}
+            <div class="font-bold underline">${teacher.name}</div>
+            <div>${nipText}</div>
+          </td>
+        </tr>
+      </table>
     </div>`;
 }
 
@@ -2263,11 +2830,11 @@ function buildRaporPagesArray(stu, rombel, sem) {
   const tablesABC = `
     <div class="font-bold text-xs uppercase mb-1">${curr.secATitle}</div>
     ${tableA1}
-    <table class="print-table w-full text-xs border border-slate-800 mb-2.5"><thead><tr class="bg-slate-100"><th class="w-9 text-center">No</th><th>${curr.a2PrintHeader}</th><th class="w-16 text-center">Predikat</th><th>Keterangan Capaian</th></tr></thead><tbody>${quranRows}</tbody></table>
+    <table class="print-table w-full text-xs border border-slate-800 mb-2"><thead><tr class="bg-slate-100"><th class="w-9 text-center">No</th><th>${curr.a2PrintHeader}</th><th class="w-16 text-center">Predikat</th><th>Keterangan Capaian</th></tr></thead><tbody>${quranRows}</tbody></table>
     <div class="font-bold text-xs uppercase mb-1">${curr.secBTitle}</div>
-    <table class="print-table w-full text-xs border border-slate-800 mb-2.5"><thead><tr class="bg-slate-100"><th class="w-9 text-center">No</th><th>${curr.secBHeader}</th><th class="w-16 text-center">Predikat</th><th>Keterangan Capaian</th></tr></thead><tbody>${curr.ibadah.map((item, i) => { const g = rep.ibadah[item] || ''; return `<tr><td class="text-center">${i + 1}</td><td>${item}</td><td class="text-center font-bold">${g || '-'}</td><td>${g ? PREDICATE_DESC[g] : 'Belum dinilai'}</td></tr>`; }).join('')}</tbody></table>
+    <table class="print-table w-full text-xs border border-slate-800 mb-2"><thead><tr class="bg-slate-100"><th class="w-9 text-center">No</th><th>${curr.secBHeader}</th><th class="w-16 text-center">Predikat</th><th>Keterangan Capaian</th></tr></thead><tbody>${curr.ibadah.map((item, i) => { const g = rep.ibadah[item] || ''; return `<tr><td class="text-center">${i + 1}</td><td>${item}</td><td class="text-center font-bold">${g || '-'}</td><td>${g ? PREDICATE_DESC[g] : 'Belum dinilai'}</td></tr>`; }).join('')}</tbody></table>
     <div class="font-bold text-xs uppercase mb-1">${curr.secCTitle}</div>
-    <table class="print-table w-full text-xs border border-slate-800 mb-2.5"><thead><tr class="bg-slate-100"><th class="w-9 text-center">No</th><th>${curr.secCHeader}</th><th class="w-16 text-center">Predikat</th><th>Keterangan Capaian</th></tr></thead><tbody>${curr.akhlak.map((item, i) => { const g = rep.akhlak[item] || ''; return `<tr><td class="text-center">${i + 1}</td><td>${item}</td><td class="text-center font-bold">${g || '-'}</td><td>${g ? PREDICATE_DESC[g] : 'Belum dinilai'}</td></tr>`; }).join('')}</tbody></table>`;
+    <table class="print-table w-full text-xs border border-slate-800 mb-2"><thead><tr class="bg-slate-100"><th class="w-9 text-center">No</th><th>${curr.secCHeader}</th><th class="w-16 text-center">Predikat</th><th>Keterangan Capaian</th></tr></thead><tbody>${curr.akhlak.map((item, i) => { const g = rep.akhlak[item] || ''; return `<tr><td class="text-center">${i + 1}</td><td>${item}</td><td class="text-center font-bold">${g || '-'}</td><td>${g ? PREDICATE_DESC[g] : 'Belum dinilai'}</td></tr>`; }).join('')}</tbody></table>`;
 
   const wm = buildWatermarkHtml(stu, schoolName);
   if (curr.twoPages) {
@@ -2329,17 +2896,6 @@ async function saveCurrentReport(syncCloud = false) {
     });
     badge.innerHTML = res.status === 'ok' ? '<i class="fa-solid fa-cloud-check mr-1"></i>Tersimpan di Google Sheet' : '<i class="fa-solid fa-triangle-exclamation mr-1"></i>Error: ' + res.message;
   } catch (e) { badge.innerHTML = '<i class="fa-solid fa-floppy-disk mr-1"></i>Tersimpan Lokal (Offline)'; }
-}
-
-async function saveSchoolConfigToCloud() {
-  const schoolName = document.getElementById('cfg-school-name').value.trim();
-  const tahunAjaran = document.getElementById('cfg-tahun-ajaran').value.trim();
-  const tanggalRapor = document.getElementById('cfg-tanggal-rapor').value.trim();
-  try {
-    const res = await postToGoogleSheet({ action: 'SAVE_CONFIG', schoolName, tahunAjaran, tanggalRapor });
-    if (res.status === 'ok') alert('Pengaturan sekolah & tanggal rapor berhasil disimpan ke Google Sheet!');
-    else alert('Gagal menyimpan pengaturan: ' + res.message);
-  } catch (e) { alert('Gagal terhubung ke Google Sheet.'); }
 }
 
 function renderKepsekDashboard() {
