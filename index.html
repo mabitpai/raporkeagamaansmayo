@@ -2353,6 +2353,23 @@ function renderWaliKelasDashboard() {
   }
 }
 
+function triggerPrintAfterImagesLoaded() {
+  const area = document.getElementById('print-area');
+  const imgs = Array.from(area.querySelectorAll('img'));
+  const loaders = imgs.map(img => {
+    if (img.complete && img.naturalWidth > 0) {
+      return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+    }
+    return new Promise(resolve => {
+      img.onload = () => (img.decode ? img.decode().catch(() => {}).then(resolve) : resolve());
+      img.onerror = resolve;
+    });
+  });
+  Promise.all(loaders).then(() => {
+    setTimeout(() => window.print(), 200);
+  });
+}
+
 function printWaliKelasSingle(nis) {
   const rombel = document.getElementById('wk-select-rombel').value;
   const sem = document.getElementById('wk-select-semester').value;
@@ -2362,7 +2379,7 @@ function printWaliKelasSingle(nis) {
   if (!stu) return;
   const pages = buildRaporPagesArray(stu, rombel, sem);
   document.getElementById('print-area').innerHTML = pages.map(p => `<div class="rapor-page rapor-sheet">${p}</div>`).join('');
-  window.print();
+  triggerPrintAfterImagesLoaded();
 }
 
 function printWaliKelasBulk() {
@@ -2375,7 +2392,7 @@ function printWaliKelasBulk() {
   });
   if (!allApproved) return alert('Cetak 1 kelas masih terkunci sampai seluruh murid di kelas ini selesai disahkan Guru Agama & Kepala Sekolah.');
   document.getElementById('print-area').innerHTML = list.flatMap(stu => buildRaporPagesArray(stu, rombel, sem).map(p => `<div class="rapor-page rapor-sheet">${p}</div>`)).join('');
-  window.print();
+  triggerPrintAfterImagesLoaded();
 }
 
 // ==================== PENILAIAN ====================
@@ -2999,6 +3016,9 @@ async function processBulkImport() {
   await postToGoogleSheet({ action: 'SAVE_STUDENTS', students: addedList });
   alert(`Berhasil mengimpor ${addedList.length} murid (${agama}) ke Kelas ${rombel} & tersimpan ke Google Spreadsheet.`);
 }
+
+const KOP_PRELOAD = new Image();
+KOP_PRELOAD.src = 'kop.png';
 
 window.addEventListener('DOMContentLoaded', () => { loadRaporPublic(); });
 </script>
